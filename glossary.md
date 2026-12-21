@@ -848,7 +848,7 @@ An image that gives, for each pixel, the probability that it belongs to a class 
 
 ### pixel clustering
 
-Grouping pixels by their marker profiles without labels, to find recurring signal patterns in multiplexed images (e.g. Pixie).
+Grouping pixels by their marker profiles without labels, to find recurring signal patterns in multiplexed images; usually with a self-organizing map such as FlowSOM followed by metaclustering, as in Pixie or Harpy.
 
 **Related:** [pixel classification](#pixel-classification) · [clustering](#clustering) · [multiplexed imaging](#multiplexed-imaging)
 

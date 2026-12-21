@@ -255,7 +255,7 @@ For commercial platforms such as Xenium, MERSCOPE and CosMx, spot detection and 
 ### Pixel clustering
 
 - **Input:** Multiplexed image, normalized per channel
-- **Output:** Map of pixel clusters, each with a marker profile
+- **Output:** Map of pixel clusters, each with a marker profile, e.g. from FlowSOM
 - **Related tasks:** [Pixel classification](#pixel-classification), [Intensity normalization](#intensity-normalization), [Clustering](#clustering)
 
 ## Cell-level analysis
