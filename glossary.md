@@ -1264,19 +1264,25 @@ A single file or storage object that holds several chunks of a Zarr array, intro
 
 A column-oriented file format for tables that is efficient for large tables such as transcript tables; used for points in SpatialData.
 
-**Related:** [transcript table](#transcript-table) · [SpatialData](#spatialdata)
+**Related:** [transcript table](#transcript-table) · [SpatialData](#spatialdata) · [GeoParquet](#geoparquet)
+
+### GeoParquet
+
+A specification for storing geometries such as polygons in Parquet, with each geometry in a binary column (well-known binary, WKB) and metadata such as the coordinate reference system; the format in which SpatialData saves shapes. For many cell outlines it is much smaller and faster to read than GeoJSON.
+
+**Related:** [Parquet](#parquet) · [GeoDataFrame](#geodataframe) · [GeoJSON](#geojson) · [polygons](#polygons)
 
 ### GeoJSON
 
 A JSON-based text format for geometries such as points and polygons with their properties, used e.g. to exchange annotations with QuPath.
 
-**Related:** [polygons](#polygons) · [GeoDataFrame](#geodataframe)
+**Related:** [polygons](#polygons) · [GeoDataFrame](#geodataframe) · [GeoParquet](#geoparquet)
 
 ### GeoDataFrame
 
 A table from GeoPandas in which one column holds geometries such as points or polygons; used for shapes in SpatialData.
 
-**Related:** [polygons](#polygons) · [GeoJSON](#geojson) · [SpatialData elements (images, labels, points, shapes, tables)](#spatialdata-elements-images-labels-points-shapes-tables)
+**Related:** [polygons](#polygons) · [GeoJSON](#geojson) · [GeoParquet](#geoparquet) · [SpatialData elements (images, labels, points, shapes, tables)](#spatialdata-elements-images-labels-points-shapes-tables)
 
 ### Dask
 
