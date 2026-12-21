@@ -1,15 +1,23 @@
 ## Repository
 
-This repository holds a vocabulary and task list for spatial omics data
-analysis, and Python code that works with them:
+This repository holds a glossary and an analysis pipeline for spatial omics
+data analysis, and Python code that works with them:
 
-- `vocabulary.md`: terms, with their category, definition and linked terms.
-- `tasks.md`: analysis tasks, with their input, output and related tasks.
+- `glossary.md`: terms grouped by category, each with a definition, its other
+  categories and links to related terms.
+- `pipeline.md`: a Mermaid flowchart of the analysis stages, then the tasks of
+  each stage with their input, output and related tasks.
 
-Edit these Markdown files. Each table row is one line without column padding,
-so a diff shows exactly the rows that changed; keep it that way.
-`Draft for basic vocabulary and task list.xlsx` is the original draft they
-started from: do not edit it or regenerate the Markdown files from it.
+These two pages are the only copy of the content. Edit them directly,
+following "Editing the pages" in `README.md`. Do not add a build script,
+tables or any other second copy of the content: the maintainer chose one
+hand-edited source. `Draft for basic vocabulary and task list.xlsx` is the
+original draft: do not edit it or regenerate the pages from it.
+
+After editing a page, check that every `](#anchor)` link matches a heading on
+that page, and that the flowchart in `pipeline.md` lists the same tasks per
+stage, in the same order, as its sections. Report any link or mismatch you
+could not resolve.
 
 ## Python environment
 
