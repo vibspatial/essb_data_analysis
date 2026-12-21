@@ -1,0 +1,20 @@
+[project]
+name = "essb-data-analysis"
+version = "0.1.0"
+description = "Vocabulary and task list for spatial omics data analysis."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openpyxl",
+    "pandas",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.uv]
+# Scripts only: no package to build or install.
+package = false
