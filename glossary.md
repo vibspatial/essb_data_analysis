@@ -35,13 +35,21 @@ Spatial transcriptomics in which individual RNA molecules are detected in place 
 
 Spatial transcriptomics in which RNA, or probes bound to it, is captured on a surface carrying spatial barcodes and read out by next-generation sequencing, so each read can be mapped back to a spot or bin (e.g. Visium, Stereo-seq).
 
-**Related:** [spatial transcriptomics](#spatial-transcriptomics) · [targeted / untargeted](#targeted--untargeted) · [binning](#binning) · [deconvolution](#deconvolution)
+**Related:** [spatial transcriptomics](#spatial-transcriptomics) · [targeted / untargeted](#targeted--untargeted) · [binning](#binning) · [spot](#spot) · [cell type deconvolution](#cell-type-deconvolution)
+
+### spot
+
+(1) In sequencing-based spatial transcriptomics, a capture area that carries one spatial barcode, e.g. 55 µm across in Visium, and usually covers several cells. (2) In imaging, a small, bright, diffraction-limited signal from one RNA molecule or amplification product, found by spot detection.
+
+*Also in: Image analysis*
+
+**Related:** [sequencing-based spatial transcriptomics](#sequencing-based-spatial-transcriptomics) · [resolution levels (multicellular, single-cell, subcellular)](#resolution-levels-multicellular-single-cell-subcellular) · [spot detection](#spot-detection) · [cell type deconvolution](#cell-type-deconvolution)
 
 ### spatial proteomics
 
 Technologies that measure proteins in tissue while keeping their position, most often by multiplexed imaging of antibody-labelled markers, and also by mass spectrometry.
 
-**Related:** [multiplexed imaging](#multiplexed-imaging) · [antibody panel](#antibody-panel) · [marker intensity quantification](#marker-intensity-quantification) · [cell phenotyping](#cell-phenotyping) · [mass spectrometry imaging](#mass-spectrometry-imaging)
+**Related:** [multiplexed imaging](#multiplexed-imaging) · [antibody panel](#antibody-panel) · [marker intensity quantification](#marker-intensity-quantification) · [cell typing](#cell-typing) · [mass spectrometry imaging](#mass-spectrometry-imaging)
 
 ### spatial multi-omics
 
@@ -89,7 +97,7 @@ Antibodies conjugated to short DNA oligonucleotides, so each marker can be read 
 
 ### metal-tagged antibodies
 
-Antibodies conjugated to isotopically pure metals, mostly lanthanides, that are read out by mass spectrometry in IMC and MIBI instead of by fluorescence.
+Antibodies conjugated to isotopically enriched metals, mostly lanthanides, that are read out by mass spectrometry in IMC and MIBI instead of by fluorescence.
 
 *Also in: Sample preparation*
 
@@ -119,7 +127,7 @@ Imaging that records a mass spectrum at each position of a tissue section, givin
 
 ### targeted / untargeted
 
-Targeted methods measure a predefined set of genes or proteins (a panel); untargeted methods aim to measure all molecules of a type, e.g. the whole transcriptome.
+Targeted methods measure a predefined set of genes or proteins (a panel); untargeted methods aim to measure all molecules of a type, e.g. the whole transcriptome. Probe-based whole-transcriptome panels (e.g. Visium for FFPE, CosMx WTX) are targeted in design but nearly complete in coverage; untargeted capture, e.g. poly(A) capture in Stereo-seq, can also detect non-coding and unannotated RNA.
 
 **Related:** [gene panel](#gene-panel) · [antibody panel](#antibody-panel) · [panel design](#panel-design)
 
@@ -203,7 +211,7 @@ A valid codeword in the codebook that is not assigned to any gene; its detection
 
 ### gene panel
 
-The predefined set of genes measured in a targeted transcriptomics experiment, typically a few hundred to several thousand genes.
+The predefined set of genes measured in a targeted transcriptomics experiment, from tens of genes in some in situ sequencing and smFISH assays to several thousand; probe-based panels that cover nearly all protein-coding genes (about 19,000) also exist.
 
 **Related:** [panel design](#panel-design) · [targeted / untargeted](#targeted--untargeted) · [optical crowding](#optical-crowding) · [marker gene](#marker-gene)
 
@@ -241,9 +249,9 @@ Target molecules so dense that their spots overlap in the image and cannot be de
 
 **Related:** [diffraction limit](#diffraction-limit) · [gene panel](#gene-panel) · [spot decoding](#spot-decoding) · [transcript density](#transcript-density)
 
-### single-cell resolution, subcellular resolution, ...
+### resolution levels (multicellular, single-cell, subcellular)
 
-Whether a technology resolves individual cells (single-cell), structures within cells down to single molecules (subcellular), or only groups of cells in spots or bins (multicellular).
+How finely a technology resolves tissue: multicellular (spots or bins that cover several cells, e.g. 55 µm Visium spots), single-cell (features about the size of one cell) or subcellular (features smaller than a cell, from 2 µm bins in Visium HD down to individual molecules in imaging-based methods). Turning subcellular measurements into per-cell data still needs cell segmentation.
 
 *Also in: Microscopy/Imaging*
 
@@ -333,13 +341,13 @@ Damage or contamination from sample handling that causes false signal or missing
 
 The area of the sample captured by the camera in one image; larger areas are imaged as several fields of view (tiles) and stitched together.
 
-**Related:** [stitching](#stitching) · [tile overlap](#tile-overlap) · [whole-slide image](#whole-slide-image) · [region of interest](#region-of-interest)
+**Related:** [image stitching](#image-stitching) · [tile overlap](#tile-overlap) · [whole-slide image](#whole-slide-image) · [region of interest](#region-of-interest)
 
 ### whole-slide image
 
 An image of an entire tissue section or slide, assembled from many tiles and often several gigapixels in size.
 
-**Related:** [field of view](#field-of-view) · [stitching](#stitching) · [multiscale image (image pyramid)](#multiscale-image-image-pyramid) · [tissue detection](#tissue-detection)
+**Related:** [field of view](#field-of-view) · [image stitching](#image-stitching) · [multiscale image (image pyramid)](#multiscale-image-image-pyramid) · [tissue detection](#tissue-detection)
 
 ### tile overlap
 
@@ -347,7 +355,7 @@ The margin shared by neighboring tiles or fields of view, used to align them dur
 
 *Also in: Image analysis*
 
-**Related:** [field of view](#field-of-view) · [stitching](#stitching) · [tiling](#tiling) · [tiled segmentation](#tiled-segmentation)
+**Related:** [field of view](#field-of-view) · [image stitching](#image-stitching) · [tiling](#tiling) · [tiled segmentation](#tiled-segmentation)
 
 ### region of interest
 
@@ -361,11 +369,19 @@ One iteration of staining or hybridization, imaging and signal removal in a cycl
 
 **Related:** [cyclic immunofluorescence](#cyclic-immunofluorescence) · [signal removal (bleaching, elution)](#signal-removal-bleaching-elution) · [reference channel](#reference-channel) · [alignment/registration](#alignmentregistration)
 
+### channel
+
+One intensity plane of a multichannel image, usually holding one marker or stain: an optical channel in fluorescence imaging, or a mass channel in IMC and MIBI. In cyclic imaging, each combination of imaging cycle and optical channel becomes its own channel.
+
+*Also in: Image analysis*
+
+**Related:** [optical channel](#optical-channel) · [marker](#marker) · [imaging cycle / round](#imaging-cycle--round) · [channel spillover (IMC, MIBI)](#channel-spillover-imc-mibi)
+
 ### optical channel
 
 One combination of excitation and emission filters (one color) in which an image is acquired; each channel normally records one fluorophore.
 
-**Related:** [fluorophore](#fluorophore) · [marker](#marker) · [spectral overlap / bleed-through](#spectral-overlap--bleed-through) · [chromatic aberration](#chromatic-aberration)
+**Related:** [channel](#channel) · [fluorophore](#fluorophore) · [marker](#marker) · [spectral overlap / bleed-through](#spectral-overlap--bleed-through) · [chromatic aberration](#chromatic-aberration)
 
 ### reference channel
 
@@ -377,7 +393,7 @@ A channel imaged in every cycle, usually the nuclear stain, used to register the
 
 ### nuclear stain (e.g. DAPI)
 
-A dye that binds DNA and marks cell nuclei; used for nucleus segmentation and as the reference channel for registration.
+A dye that binds DNA and marks cell nuclei, e.g. DAPI or Hoechst, or in IMC an iridium DNA intercalator; used for nucleus segmentation and as the reference channel for registration.
 
 **Related:** [nucleus segmentation](#nucleus-segmentation) · [reference channel](#reference-channel) · [staining](#staining)
 
@@ -397,7 +413,7 @@ A gene or protein whose level identifies a cell type, cell state or structure; i
 
 The smallest distance between two points that can still be told apart in the data, set by the optics, the pixel size or the spot or bin size of the technology.
 
-**Related:** [pixel size](#pixel-size) · [diffraction limit](#diffraction-limit) · [single-cell resolution, subcellular resolution, ...](#single-cell-resolution-subcellular-resolution-)
+**Related:** [pixel size](#pixel-size) · [diffraction limit](#diffraction-limit) · [resolution levels (multicellular, single-cell, subcellular)](#resolution-levels-multicellular-single-cell-subcellular)
 
 ### pixel size
 
@@ -417,7 +433,7 @@ A series of images of the same field of view taken at different focal depths, ca
 
 The image a microscope produces of a single point of light; it describes the blur introduced by the optics and is used in deconvolution.
 
-**Related:** [deconvolution](#deconvolution) · [diffraction limit](#diffraction-limit) · [spatial resolution](#spatial-resolution)
+**Related:** [image deconvolution](#image-deconvolution) · [diffraction limit](#diffraction-limit) · [spatial resolution](#spatial-resolution)
 
 ### diffraction limit
 
@@ -431,7 +447,7 @@ The strength of the true signal relative to background and noise; with a low SNR
 
 *Also in: Image analysis*
 
-**Related:** [background](#background) · [antibody titration](#antibody-titration) · [denoising](#denoising) · [quality control](#quality-control)
+**Related:** [background](#background) · [antibody titration](#antibody-titration) · [image denoising](#image-denoising) · [quality control](#quality-control)
 
 ### background
 
@@ -455,7 +471,7 @@ Permanent loss of fluorescence of a fluorophore after exposure to light; unwante
 
 Signal of one fluorophore that is also recorded in the channel of another, because their emission spectra overlap.
 
-**Related:** [fluorophore](#fluorophore) · [optical channel](#optical-channel) · [channel spillover (IMC, MIBI)](#channel-spillover-imc-mibi)
+**Related:** [fluorophore](#fluorophore) · [optical channel](#optical-channel) · [channel spillover (IMC, MIBI)](#channel-spillover-imc-mibi) · [spectral unmixing](#spectral-unmixing)
 
 ### channel spillover (IMC, MIBI)
 
@@ -467,7 +483,7 @@ Signal of one metal isotope that appears in the channel of another mass, due to 
 
 Single pixels with abnormally high values caused by detector defects or noise, common in IMC and MIBI images.
 
-**Related:** [denoising](#denoising) · [imaging mass cytometry (IMC)](#imaging-mass-cytometry-imc) · [multiplexed ion beam imaging (MIBI)](#multiplexed-ion-beam-imaging-mibi)
+**Related:** [image denoising](#image-denoising) · [imaging mass cytometry (IMC)](#imaging-mass-cytometry-imc) · [multiplexed ion beam imaging (MIBI)](#multiplexed-ion-beam-imaging-mibi)
 
 ### chromatic aberration
 
@@ -479,7 +495,7 @@ A shift or blur between channels because the optics focus different wavelengths 
 
 Intensity that varies systematically across a field of view, usually darker at the edges, which leaves visible tile borders after stitching.
 
-**Related:** [illumination correction (flat-field correction)](#illumination-correction-flat-field-correction) · [field of view](#field-of-view) · [stitching](#stitching)
+**Related:** [illumination correction (flat-field correction)](#illumination-correction-flat-field-correction) · [field of view](#field-of-view) · [image stitching](#image-stitching)
 
 ### saturation
 
@@ -499,7 +515,7 @@ The number of bits used to store each pixel value (e.g. 8, 12 or 16), which sets
 
 Blur in regions that were not in the focal plane during imaging, which lowers resolution and can hide spots or cell borders.
 
-**Related:** [z-stack](#z-stack) · [deconvolution](#deconvolution) · [artifact detection](#artifact-detection)
+**Related:** [z-stack](#z-stack) · [image deconvolution](#image-deconvolution) · [focus selection](#focus-selection) · [artifact detection](#artifact-detection)
 
 ### H&E image
 
@@ -563,7 +579,7 @@ The smallest rectangle, or box in 3D, that contains an object or region, used fo
 
 Information that describes the data, such as pixel size, channel names, acquisition settings, sample information and processing steps.
 
-**Related:** [pixel size](#pixel-size) · [coordinate system](#coordinate-system) · [OME-TIFF](#ome-tiff) · [reproducibility](#reproducibility)
+**Related:** [pixel size](#pixel-size) · [coordinate system](#coordinate-system) · [OME-TIFF](#ome-tiff) · [reproducibility](#reproducibility) · [MITI](#miti)
 
 ### annotations
 
@@ -571,7 +587,7 @@ Labels added to the data by people or algorithms, such as cell types, regions or
 
 **Related:** [ground truth](#ground-truth) · [region of interest](#region-of-interest) · [cell typing](#cell-typing)
 
-### pyramidization
+### pyramid generation
 
 Building a multiscale image (image pyramid) by repeatedly downsampling the full-resolution image, so it can be viewed and processed quickly at any zoom level.
 
@@ -581,15 +597,15 @@ Building a multiscale image (image pyramid) by repeatedly downsampling the full-
 
 ### image preprocessing
 
-Steps that correct and prepare raw images before analysis, such as illumination correction, background subtraction, denoising, registration and stitching.
+Steps that correct and prepare raw images before analysis, such as illumination correction, stitching, registration of imaging cycles, background subtraction and denoising.
 
-**Related:** [illumination correction (flat-field correction)](#illumination-correction-flat-field-correction) · [background subtraction](#background-subtraction) · [denoising](#denoising) · [stitching](#stitching) · [alignment/registration](#alignmentregistration)
+**Related:** [illumination correction (flat-field correction)](#illumination-correction-flat-field-correction) · [background subtraction](#background-subtraction) · [image denoising](#image-denoising) · [image stitching](#image-stitching) · [alignment/registration](#alignmentregistration)
 
 ### illumination correction (flat-field correction)
 
-Correcting uneven illumination across fields of view by dividing by an estimated flat-field profile and subtracting a dark-field profile, e.g. with BaSiC.
+Correcting uneven illumination across fields of view by subtracting a dark-field profile (the camera offset) and dividing by an estimated flat-field profile, e.g. with BaSiC; usually done on the tiles before stitching.
 
-**Related:** [uneven illumination (vignetting, shading)](#uneven-illumination-vignetting-shading) · [stitching](#stitching) · [image preprocessing](#image-preprocessing)
+**Related:** [uneven illumination (vignetting, shading)](#uneven-illumination-vignetting-shading) · [image stitching](#image-stitching) · [image preprocessing](#image-preprocessing)
 
 ### background subtraction
 
@@ -597,7 +613,7 @@ Removing background signal from images, e.g. by subtracting a blank cycle, a smo
 
 **Related:** [background](#background) · [autofluorescence](#autofluorescence) · [image preprocessing](#image-preprocessing)
 
-### denoising
+### image denoising
 
 Reducing random noise in images while keeping the true signal, with filters or trained models.
 
@@ -607,11 +623,17 @@ Reducing random noise in images while keeping the true signal, with filters or t
 
 Correcting mass cytometry images for channel spillover with a spillover matrix, usually measured on single-stained controls.
 
-**Related:** [channel spillover (IMC, MIBI)](#channel-spillover-imc-mibi) · [imaging mass cytometry (IMC)](#imaging-mass-cytometry-imc) · [image preprocessing](#image-preprocessing)
+**Related:** [channel spillover (IMC, MIBI)](#channel-spillover-imc-mibi) · [imaging mass cytometry (IMC)](#imaging-mass-cytometry-imc) · [image preprocessing](#image-preprocessing) · [spectral unmixing](#spectral-unmixing)
+
+### spectral unmixing
+
+Separating the signals of fluorophores with overlapping emission spectra, and of autofluorescence, by modeling each pixel as a mix of known reference spectra; used for multispectral immunofluorescence.
+
+**Related:** [spectral overlap / bleed-through](#spectral-overlap--bleed-through) · [autofluorescence](#autofluorescence) · [spillover compensation](#spillover-compensation) · [image preprocessing](#image-preprocessing)
 
 ### contrast enhancement
 
-Adjusting the intensity range of an image, e.g. by percentile clipping or adaptive histogram equalization (CLAHE), so structures are easier to see or segment.
+Adjusting the intensity range of an image, e.g. by percentile clipping or adaptive histogram equalization (CLAHE), so structures are easier to see or segment. It changes relative intensities, so measure marker levels on the image without contrast enhancement.
 
 **Related:** [intensity normalization](#intensity-normalization) · [segmentation](#segmentation) · [interactive visualization](#interactive-visualization)
 
@@ -625,13 +647,19 @@ Rescaling image intensities to a common range or distribution so they can be com
 
 Computing each pixel from its neighborhood, e.g. Gaussian, median or min-max filtering, to reduce noise or remove background.
 
-**Related:** [denoising](#denoising) · [background subtraction](#background-subtraction) · [image preprocessing](#image-preprocessing)
+**Related:** [image denoising](#image-denoising) · [background subtraction](#background-subtraction) · [image preprocessing](#image-preprocessing)
 
 ### maximum intensity projection
 
 Combining a z-stack into one 2D image by keeping, for each pixel, the highest value across all focal planes.
 
-**Related:** [z-stack](#z-stack) · [spot detection](#spot-detection)
+**Related:** [z-stack](#z-stack) · [focus selection](#focus-selection) · [spot detection](#spot-detection)
+
+### focus selection
+
+Choosing the sharpest focal plane of a z-stack for each field of view or region, or combining the sharpest parts of several planes (extended depth of field), to get one in-focus 2D image.
+
+**Related:** [z-stack](#z-stack) · [maximum intensity projection](#maximum-intensity-projection) · [out-of-focus blur](#out-of-focus-blur)
 
 ### tissue detection
 
@@ -651,13 +679,13 @@ Locating each core in an image of a tissue microarray and linking it to its samp
 
 **Related:** [tissue microarray (TMA)](#tissue-microarray-tma) · [object detection](#object-detection)
 
-### deconvolution
+### image deconvolution
 
-In imaging, computationally reversing the blur of the point spread function to sharpen an image. In sequencing-based spatial transcriptomics, the term also means estimating the mix of cell types in each spot.
+Computationally reversing the blur of the point spread function to sharpen an image and improve contrast, e.g. before spot detection. Not to be confused with cell type deconvolution.
 
-**Related:** [point spread function (PSF)](#point-spread-function-psf) · [image preprocessing](#image-preprocessing) · [sequencing-based spatial transcriptomics](#sequencing-based-spatial-transcriptomics)
+**Related:** [point spread function (PSF)](#point-spread-function-psf) · [image preprocessing](#image-preprocessing) · [spot detection](#spot-detection) · [cell type deconvolution](#cell-type-deconvolution)
 
-### stitching
+### image stitching
 
 Combining overlapping tiles or fields of view into one large image, using their stage positions and the image content in the overlaps.
 
@@ -733,7 +761,7 @@ Segmenting a large image tile by tile, with overlap between tiles, and merging t
 
 ### segmentation quality control
 
-Checking a segmentation for errors such as over- and under-segmentation, with metrics such as cell size, tissue coverage or the fraction of transcripts inside cells, and by visual inspection.
+Checking a segmentation for errors such as over- and under-segmentation, with metrics such as cell size, tissue coverage or the fraction of transcripts inside cells, and by visual inspection. With ground truth, accuracy is measured by matching objects, e.g. as the F1 score at an intersection-over-union (IoU) threshold.
 
 **Related:** [segmentation](#segmentation) · [transcript assignment](#transcript-assignment) · [ground truth](#ground-truth) · [quality control](#quality-control)
 
@@ -807,9 +835,9 @@ Computing the level of each marker per cell, such as the mean or total intensity
 
 ### lateral spillover
 
-Signal from one cell that is attributed to its neighbor because the cells touch, the segmentation is imperfect or the signal is blurred; it creates false marker co-expression.
+Signal from one cell that is attributed to a neighboring cell, because the cells touch or overlap within the depth of the section, the segmentation is imperfect or the signal is blurred. It creates false co-expression, e.g. a T cell that seems to express an epithelial marker. In imaging-based transcriptomics, the same problem appears as transcripts assigned to the wrong cell.
 
-**Related:** [marker intensity quantification](#marker-intensity-quantification) · [segmentation quality control](#segmentation-quality-control) · [marker positivity](#marker-positivity)
+**Related:** [marker intensity quantification](#marker-intensity-quantification) · [segmentation quality control](#segmentation-quality-control) · [marker positivity](#marker-positivity) · [transcript assignment](#transcript-assignment)
 
 ### morphological features
 
@@ -829,7 +857,13 @@ Numeric vectors that a neural network computes from an image patch or cell, capt
 
 Assigning each pixel a class, e.g. tissue, background or a structure, with a classifier trained on a few pixels labelled by the user, as in ilastik.
 
-**Related:** [semantic segmentation](#semantic-segmentation) · [pixel clustering](#pixel-clustering) · [ground truth](#ground-truth)
+**Related:** [semantic segmentation](#semantic-segmentation) · [pixel clustering](#pixel-clustering) · [ground truth](#ground-truth) · [probability map](#probability-map)
+
+### probability map
+
+An image that gives, for each pixel, the probability that it belongs to a class such as nucleus, membrane or background; produced by pixel classification and often used as input for segmentation.
+
+**Related:** [pixel classification](#pixel-classification) · [semantic segmentation](#semantic-segmentation) · [segmentation](#segmentation)
 
 ### pixel clustering
 
@@ -843,7 +877,7 @@ Assigning each segmented object a class with a classifier trained on the feature
 
 *Also in: Downstream analysis*
 
-**Related:** [cell phenotyping](#cell-phenotyping) · [feature matrix](#feature-matrix) · [ground truth](#ground-truth)
+**Related:** [cell typing](#cell-typing) · [feature matrix](#feature-matrix) · [ground truth](#ground-truth)
 
 ### ground truth
 
@@ -879,7 +913,7 @@ A large model trained on very broad data, often without labels, whose representa
 
 Finding the positions of small, bright, diffraction-limited spots in an image, such as single RNA molecules or amplification products.
 
-**Related:** [spot decoding](#spot-decoding) · [single-molecule FISH (smFISH)](#single-molecule-fish-smfish) · [maximum intensity projection](#maximum-intensity-projection) · [deconvolution](#deconvolution)
+**Related:** [spot decoding](#spot-decoding) · [single-molecule FISH (smFISH)](#single-molecule-fish-smfish) · [maximum intensity projection](#maximum-intensity-projection) · [image deconvolution](#image-deconvolution) · [spot](#spot)
 
 ### spot decoding
 
@@ -903,11 +937,17 @@ A value per transcript that expresses how confident its decoding is (e.g. a Phre
 
 ### false discovery rate
 
-The expected fraction of false detections among the reported ones, e.g. estimated from blank codewords or negative control probes.
+The expected fraction of false detections among the reported ones, e.g. estimated from blank codewords or negative control probes. In statistical testing (e.g. differential expression, spatially variable genes, neighborhood enrichment), the term means the expected fraction of false positives among significant results, controlled e.g. with the Benjamini-Hochberg procedure.
 
 *Also in: Downstream analysis*
 
-**Related:** [blank codeword](#blank-codeword) · [negative control probe](#negative-control-probe) · [quality score](#quality-score)
+**Related:** [blank codeword](#blank-codeword) · [negative control probe](#negative-control-probe) · [quality score](#quality-score) · [transcript filtering](#transcript-filtering)
+
+### transcript filtering
+
+Removing unreliable detections from a transcript table, e.g. those with a low quality score, those outside the tissue and those of control probes, and estimating the false discovery rate of the detections that remain.
+
+**Related:** [quality score](#quality-score) · [false discovery rate](#false-discovery-rate) · [negative control probe](#negative-control-probe) · [blank codeword](#blank-codeword)
 
 ### transcript assignment
 
@@ -931,17 +971,11 @@ Aggregating transcripts or spots on a regular grid of square bins, giving a coun
 
 ### cell typing
 
-Assigning a cell type to each cell based on its measured gene or protein profile.
-
-**Related:** [cell phenotyping](#cell-phenotyping) · [clustering](#clustering) · [marker gene](#marker-gene) · [label transfer](#label-transfer)
-
-### cell phenotyping
-
-Assigning cell types or cell states to cells from their marker profiles; the term commonly used for cell typing in spatial proteomics.
+Assigning a cell type, and often a cell state, to each cell based on its measured gene or protein profile; in spatial proteomics usually called cell phenotyping.
 
 *Also in: Downstream analysis*
 
-**Related:** [cell typing](#cell-typing) · [gating](#gating) · [object classification](#object-classification)
+**Related:** [clustering](#clustering) · [marker gene](#marker-gene) · [gating](#gating) · [label transfer](#label-transfer) · [object classification](#object-classification)
 
 ### gating
 
@@ -949,7 +983,7 @@ Classifying cells by setting thresholds on one or two markers at a time, as in f
 
 *Also in: Downstream analysis*
 
-**Related:** [marker positivity](#marker-positivity) · [cell phenotyping](#cell-phenotyping) · [arcsinh transformation](#arcsinh-transformation)
+**Related:** [marker positivity](#marker-positivity) · [cell typing](#cell-typing) · [arcsinh transformation](#arcsinh-transformation)
 
 ### marker positivity
 
@@ -977,7 +1011,7 @@ Checking the data at each step (images, segmentation, transcripts, cells) and re
 
 ### spatial domain
 
-A tissue region with a consistent cell composition or expression profile, e.g. a cortical layer or a tumor area, identified from the data.
+A larger, usually contiguous tissue region with a consistent expression profile or cell composition, e.g. a cortical layer or the tumor stroma; usually found from expression with spatial smoothing, without cell typing first.
 
 *Also in: Downstream analysis*
 
@@ -985,7 +1019,7 @@ A tissue region with a consistent cell composition or expression profile, e.g. a
 
 ### niche
 
-The local environment of a cell, i.e. the cells and signals around it; also a recurring local composition of cell types found across the tissue.
+The local environment of a cell: the cell types and signals around it. The term is also used for a recurring type of local environment, which this glossary calls a cellular neighborhood.
 
 *Also in: Downstream analysis*
 
@@ -993,7 +1027,7 @@ The local environment of a cell, i.e. the cells and signals around it; also a re
 
 ### cellular neighborhood
 
-A group of cells whose surroundings have a similar cell type composition, found by clustering the neighborhood composition of each cell.
+A recurring type of local environment: a group of cells whose surroundings have a similar cell type composition, found by clustering, for each cell, the cell types of its nearest spatial neighbors; requires cell typing first.
 
 *Also in: Downstream analysis*
 
@@ -1009,7 +1043,7 @@ Whether two signals, molecules or cell types occur at the same place more often 
 
 Where in the cell a molecule is found, e.g. in the nucleus, in the cytoplasm or near the membrane.
 
-**Related:** [co-localization](#co-localization) · [transcript](#transcript) · [single-cell resolution, subcellular resolution, ...](#single-cell-resolution-subcellular-resolution-)
+**Related:** [co-localization](#co-localization) · [transcript](#transcript) · [resolution levels (multicellular, single-cell, subcellular)](#resolution-levels-multicellular-single-cell-subcellular)
 
 ### deep learning
 
@@ -1037,7 +1071,7 @@ Systematically comparing methods or technologies on the same data with agreed me
 
 ### reproducibility
 
-Whether the same results are obtained when an analysis is repeated, either on the same data with the same code or on new data with the same protocol.
+Whether the same results are obtained when an analysis is repeated on the same data with the same code. Getting consistent results on new data with the same protocol is often called replicability.
 
 *Also in: Downstream analysis*
 
@@ -1101,7 +1135,19 @@ Assigning labels, e.g. cell types, to spatial data by mapping them from an annot
 
 An annotated dataset, often single-cell RNA-seq, used to interpret or label new data.
 
-**Related:** [label transfer](#label-transfer) · [cell typing](#cell-typing)
+**Related:** [label transfer](#label-transfer) · [cell typing](#cell-typing) · [cell type deconvolution](#cell-type-deconvolution) · [gene imputation](#gene-imputation)
+
+### cell type deconvolution
+
+Estimating the mix of cell types in each multicellular spot or bin of sequencing-based data, usually with a single-cell reference dataset (e.g. RCTD, cell2location); not needed for imaging data with single-cell resolution. Not to be confused with image deconvolution.
+
+**Related:** [sequencing-based spatial transcriptomics](#sequencing-based-spatial-transcriptomics) · [spot](#spot) · [reference dataset](#reference-dataset) · [label transfer](#label-transfer) · [image deconvolution](#image-deconvolution)
+
+### gene imputation
+
+Predicting the expression of genes that a targeted panel did not measure, by mapping the spatial data to a single-cell reference dataset (e.g. Tangram, gimVI); the predictions carry uncertainty and do not replace measurements.
+
+**Related:** [reference dataset](#reference-dataset) · [label transfer](#label-transfer) · [gene panel](#gene-panel)
 
 ### normalization
 
@@ -1209,13 +1255,19 @@ Combining data from different modalities, e.g. RNA, protein and morphology, meas
 
 Testing which genes or proteins differ in level between groups of cells, such as cell types, regions or conditions.
 
-**Related:** [differential abundance](#differential-abundance) · [marker gene](#marker-gene) · [multi-sample analysis](#multi-sample-analysis)
+**Related:** [differential abundance](#differential-abundance) · [marker gene](#marker-gene) · [multi-sample analysis](#multi-sample-analysis) · [pseudobulk](#pseudobulk)
 
 ### differential abundance
 
 Testing whether the proportion of a cell type or cell state differs between conditions or regions.
 
-**Related:** [differential expression](#differential-expression) · [cell typing](#cell-typing) · [multi-sample analysis](#multi-sample-analysis)
+**Related:** [differential expression](#differential-expression) · [cell typing](#cell-typing) · [multi-sample analysis](#multi-sample-analysis) · [pseudobulk](#pseudobulk)
+
+### pseudobulk
+
+Summing or averaging counts per sample, and often per cell type, so that samples rather than cells are the units in statistical tests between conditions; this avoids treating cells from one sample as independent replicates.
+
+**Related:** [differential expression](#differential-expression) · [differential abundance](#differential-abundance) · [multi-sample analysis](#multi-sample-analysis) · [biological replicate vs technical replicate](#biological-replicate-vs-technical-replicate)
 
 ### multi-sample analysis
 
@@ -1229,11 +1281,11 @@ Analysis across several samples, e.g. patients or conditions, that accounts for 
 
 A Python data structure for annotated matrices: a cells × features matrix with tables annotating the cells and the features; the standard table format of the scverse ecosystem, saved as h5ad or Zarr.
 
-**Related:** [AnnData components (X, obs, var, obsm, layers, uns)](#anndata-components-x-obs-var-obsm-layers-uns) · [h5ad](#h5ad) · [count matrix](#count-matrix) · [SpatialData](#spatialdata)
+**Related:** [AnnData components (X, obs, var, obsm, obsp, layers, uns)](#anndata-components-x-obs-var-obsm-obsp-layers-uns) · [h5ad](#h5ad) · [count matrix](#count-matrix) · [SpatialData](#spatialdata)
 
-### AnnData components (X, obs, var, obsm, layers, uns)
+### AnnData components (X, obs, var, obsm, obsp, layers, uns)
 
-The parts of an AnnData object: X holds the main matrix, obs and var annotate cells and features, obsm holds per-cell arrays such as coordinates or embeddings, layers holds alternative matrices, and uns holds unstructured metadata.
+The parts of an AnnData object: X holds the main matrix, obs and var annotate cells and features, obsm holds per-cell arrays such as coordinates or embeddings, obsp holds cell × cell matrices such as the spatial graph, layers holds alternative matrices, and uns holds unstructured metadata.
 
 **Related:** [AnnData](#anndata) · [feature matrix](#feature-matrix) · [region key / instance key](#region-key--instance-key)
 
@@ -1267,13 +1319,13 @@ A mapping between coordinate systems, e.g. a scaling, translation, rotation or a
 
 The columns of a SpatialData table that link each row to an element, e.g. a labels layer (region key), and to an object in it, e.g. a cell label (instance key).
 
-**Related:** [AnnData components (X, obs, var, obsm, layers, uns)](#anndata-components-x-obs-var-obsm-layers-uns) · [SpatialData elements (images, labels, points, shapes, tables)](#spatialdata-elements-images-labels-points-shapes-tables) · [label image/mask](#label-imagemask)
+**Related:** [AnnData components (X, obs, var, obsm, obsp, layers, uns)](#anndata-components-x-obs-var-obsm-obsp-layers-uns) · [SpatialData elements (images, labels, points, shapes, tables)](#spatialdata-elements-images-labels-points-shapes-tables) · [label image/mask](#label-imagemask)
 
 ### multiscale image (image pyramid)
 
 An image stored at several resolutions, from full resolution down to small overviews, so viewers and algorithms read only the level they need.
 
-**Related:** [pyramidization](#pyramidization) · [OME-Zarr](#ome-zarr) · [interactive visualization](#interactive-visualization)
+**Related:** [pyramid generation](#pyramid-generation) · [OME-Zarr](#ome-zarr) · [interactive visualization](#interactive-visualization)
 
 ### transcript table
 
@@ -1287,17 +1339,11 @@ A TIFF-based image format with OME-XML metadata such as pixel size and channel n
 
 **Related:** [OME-Zarr](#ome-zarr) · [metadata](#metadata) · [vendor file formats (e.g. MCD, QPTIFF, CZI)](#vendor-file-formats-eg-mcd-qptiff-czi)
 
-### OME-NGFF
-
-The Next-Generation File Format specification of the Open Microscopy Environment for large, multiscale bioimaging data in chunked, cloud-friendly storage, implemented with Zarr.
-
-**Related:** [OME-Zarr](#ome-zarr) · [Zarr](#zarr) · [multiscale image (image pyramid)](#multiscale-image-image-pyramid)
-
 ### OME-Zarr
 
-Image data stored in Zarr following the OME-NGFF specification; the format of images and labels in SpatialData.
+The community specification of the Open Microscopy Environment for storing large, multiscale bioimaging data in Zarr, formerly called OME-NGFF (Next-Generation File Format); the format of images and labels in SpatialData.
 
-**Related:** [OME-NGFF](#ome-ngff) · [Zarr](#zarr) · [SpatialData](#spatialdata)
+**Related:** [Zarr](#zarr) · [multiscale image (image pyramid)](#multiscale-image-image-pyramid) · [SpatialData](#spatialdata) · [FAIR principles](#fair-principles)
 
 ### h5ad
 
@@ -1352,6 +1398,18 @@ A Python library for labelled N-dimensional arrays with named dimensions and coo
 Proprietary or instrument-specific formats in which platforms write their raw data, which usually need conversion to open formats before analysis.
 
 **Related:** [OME-TIFF](#ome-tiff) · [metadata](#metadata) · [SpatialData](#spatialdata)
+
+### MITI
+
+Minimum Information about highly Multiplexed Tissue Imaging: a reporting standard that lists the metadata to record for multiplexed tissue imaging, such as the antibodies, staining, imaging and processing steps, so data can be reused and compared.
+
+**Related:** [metadata](#metadata) · [FAIR principles](#fair-principles) · [antibody panel](#antibody-panel)
+
+### FAIR principles
+
+Guidelines for making data Findable, Accessible, Interoperable and Reusable, e.g. through persistent identifiers, rich metadata, open formats and clear licenses.
+
+**Related:** [metadata](#metadata) · [MITI](#miti) · [OME-Zarr](#ome-zarr)
 
 ### lazy loading
 

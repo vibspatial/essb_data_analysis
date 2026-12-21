@@ -5,30 +5,31 @@ Analysis tasks for spatial omics data, grouped into stages. The chart shows the 
 ```mermaid
 flowchart TB
     s1["<b>Data handling</b><br/>• Data import and format conversion<br/>• Pyramid generation"]
-    s2["<b>Image preprocessing</b><br/>• Image stitching<br/>• Illumination correction<br/>• Z-projection and focus selection<br/>• Image deconvolution<br/>• Background and autofluorescence subtraction<br/>• Image denoising<br/>• Spillover compensation<br/>• Contrast enhancement and intensity normalization"]
+    s2["<b>Image preprocessing</b><br/>• Image deconvolution<br/>• Z-projection and focus selection<br/>• Illumination correction<br/>• Image stitching<br/>• Image alignment/registration<br/>• Spectral unmixing<br/>• Spillover compensation<br/>• Background subtraction<br/>• Image denoising<br/>• Intensity normalization<br/>• Contrast enhancement"]
     s3["<b>Tissue and image QC</b><br/>• Tissue detection<br/>• TMA dearraying<br/>• Artifact detection<br/>• Image quality control"]
-    s4["<b>Registration</b><br/>• Image alignment/registration<br/>• Cross-modality registration"]
-    s5["<b>Segmentation</b><br/>• Cell segmentation<br/>• Transcript-based segmentation<br/>• Segmentation post-processing<br/>• Segmentation quality control<br/>• Pixel classification<br/>• Ground truth annotation<br/>• Model training and fine-tuning"]
-    s6["<b>Transcript processing</b><br/>• Spot detection<br/>• Spot decoding<br/>• Transcript filtering<br/>• Transcript assignment<br/>• Binning"]
-    s7["<b>Quantification and features</b><br/>• Marker intensity quantification<br/>• Lateral spillover correction<br/>• Morphological feature extraction<br/>• Deep feature extraction<br/>• Pixel clustering"]
-    s8["<b>Cell-level analysis</b><br/>• Cell-level quality control<br/>• Normalization and transformation<br/>• Dimensionality reduction<br/>• Clustering<br/>• Cell typing<br/>• Gating<br/>• Label transfer<br/>• Object classification"]
-    s9["<b>Integration</b><br/>• Batch correction<br/>• Same-modality integration<br/>• Multimodal integration<br/>• 3D reconstruction"]
+    s4["<b>Transcript processing</b><br/>• Spot detection<br/>• Spot decoding<br/>• Transcript filtering<br/>• Binning"]
+    s5["<b>Segmentation</b><br/>• Pixel classification<br/>• Cell segmentation<br/>• Transcript-based segmentation<br/>• Segmentation post-processing<br/>• Transcript assignment<br/>• Segmentation quality control<br/>• Ground truth annotation<br/>• Model training and fine-tuning"]
+    s6["<b>Quantification and features</b><br/>• Marker intensity quantification<br/>• Lateral spillover correction<br/>• Morphological feature extraction<br/>• Deep feature extraction<br/>• Pixel clustering"]
+    s7["<b>Cell-level analysis</b><br/>• Cell-level quality control<br/>• Normalization and transformation<br/>• Batch correction<br/>• Same-modality integration<br/>• Dimensionality reduction<br/>• Clustering<br/>• Cell typing<br/>• Gating<br/>• Label transfer<br/>• Object classification"]
+    s8["<b>Cross-modality and 3D registration</b><br/>• Cross-modality registration<br/>• 3D reconstruction"]
+    s9["<b>Integration</b><br/>• Multimodal integration<br/>• Gene imputation"]
     s10["<b>Spatial analysis</b><br/>• Spatial graph construction<br/>• Neighborhood enrichment analysis<br/>• Niche identification<br/>• Spatial domain identification<br/>• Segmentation-free analysis<br/>• Spatially variable gene detection<br/>• Co-localization analysis<br/>• Distance-based analysis<br/>• Subcellular localization analysis<br/>• Cell-cell communication analysis<br/>• Differential analysis"]
-    s11["<b>Visualization and annotation</b><br/>• Region annotation<br/>• Interactive visualization"]
+    s11["<b>Visualization and annotation</b><br/><i>used at every stage</i><br/>• Region annotation<br/>• Interactive visualization"]
     s1 --> s2
     s2 --> s3
     s3 --> s4
+    s3 --> s5
     s4 --> s5
-    s4 --> s6
+    s4 --> s10
     s5 --> s6
     s5 --> s7
-    s6 --> s8
-    s6 --> s10
-    s7 --> s8
+    s6 --> s7
+    s3 --> s8
+    s7 --> s9
     s8 --> s9
-    s8 --> s10
+    s7 --> s10
     s9 --> s10
-    s10 --> s11
+    s10 -.- s11
 ```
 
 ## Stages
@@ -36,11 +37,11 @@ flowchart TB
 1. [Data handling](#data-handling)
 2. [Image preprocessing](#image-preprocessing)
 3. [Tissue and image QC](#tissue-and-image-qc)
-4. [Registration](#registration)
+4. [Transcript processing](#transcript-processing)
 5. [Segmentation](#segmentation)
-6. [Transcript processing](#transcript-processing)
-7. [Quantification and features](#quantification-and-features)
-8. [Cell-level analysis](#cell-level-analysis)
+6. [Quantification and features](#quantification-and-features)
+7. [Cell-level analysis](#cell-level-analysis)
+8. [Cross-modality and 3D registration](#cross-modality-and-3d-registration)
 9. [Integration](#integration)
 10. [Spatial analysis](#spatial-analysis)
 11. [Visualization and annotation](#visualization-and-annotation)
@@ -61,17 +62,11 @@ flowchart TB
 
 ## Image preprocessing
 
-### Image stitching
+### Image deconvolution
 
-- **Input:** Set of image tiles with information about their position
-- **Output:** Stitched image from image tiles
-- **Related tasks:** [Illumination correction](#illumination-correction), [Image alignment/registration](#image-alignmentregistration)
-
-### Illumination correction
-
-- **Input:** Image tiles or stitched image with uneven illumination (vignetting, visible tile borders)
-- **Output:** Image with even illumination across tiles
-- **Related tasks:** [Image stitching](#image-stitching), [Background and autofluorescence subtraction](#background-and-autofluorescence-subtraction)
+- **Input:** Raw image from the microscope, and the point spread function
+- **Output:** Image with reduced blur and improved contrast
+- **Related tasks:** [Spot detection](#spot-detection), [Z-projection and focus selection](#z-projection-and-focus-selection)
 
 ### Z-projection and focus selection
 
@@ -79,35 +74,59 @@ flowchart TB
 - **Output:** 2D image, e.g. a maximum intensity projection or the sharpest focal plane
 - **Related tasks:** [Spot detection](#spot-detection), [Cell segmentation](#cell-segmentation), [3D reconstruction](#3d-reconstruction)
 
-### Image deconvolution
+### Illumination correction
 
-- **Input:** Raw image from the microscope, and the point spread function
-- **Output:** Image with reduced blur and improved contrast
-- **Related tasks:** [Spot detection](#spot-detection), [Z-projection and focus selection](#z-projection-and-focus-selection)
+- **Input:** Image tiles with uneven illumination (vignetting), which would show as visible tile borders after stitching
+- **Output:** Image tiles with even illumination
+- **Related tasks:** [Image stitching](#image-stitching), [Background subtraction](#background-subtraction)
 
-### Background and autofluorescence subtraction
+### Image stitching
 
-- **Input:** Image with marker channels, optionally with background or blank imaging cycles
-- **Output:** Image with background and autofluorescence signal removed
-- **Related tasks:** [Illumination correction](#illumination-correction), [Image denoising](#image-denoising)
+- **Input:** Set of image tiles with information about their position
+- **Output:** Stitched image from image tiles
+- **Related tasks:** [Illumination correction](#illumination-correction), [Image alignment/registration](#image-alignmentregistration)
 
-### Image denoising
+### Image alignment/registration
 
-- **Input:** Noisy image, e.g. IMC or MIBI images with hot pixels and shot noise
-- **Output:** Denoised image
-- **Related tasks:** [Background and autofluorescence subtraction](#background-and-autofluorescence-subtraction), [Spillover compensation](#spillover-compensation)
+- **Input:** Images of the same section from different imaging cycles, each with a reference channel (e.g. the nuclear stain)
+- **Output:** Transformation of each cycle into a common coordinate system, optionally applied to give registered images
+- **Related tasks:** [Image stitching](#image-stitching), [Background subtraction](#background-subtraction), [Cross-modality registration](#cross-modality-registration)
+
+### Spectral unmixing
+
+- **Input:** Multispectral image, with reference spectra of each fluorophore and of autofluorescence
+- **Output:** One channel per fluorophore, with autofluorescence separated into its own channel
+- **Related tasks:** [Background subtraction](#background-subtraction), [Spillover compensation](#spillover-compensation)
 
 ### Spillover compensation
 
 - **Input:** Mass cytometry image (IMC, MIBI) with signal spilling between mass channels, and a spillover matrix
 - **Output:** Image with channel spillover removed
-- **Related tasks:** [Image denoising](#image-denoising)
+- **Related tasks:** [Image denoising](#image-denoising), [Spectral unmixing](#spectral-unmixing)
 
-### Contrast enhancement and intensity normalization
+### Background subtraction
+
+- **Input:** Image with marker channels, optionally with background or blank imaging cycles
+- **Output:** Image with background and autofluorescence signal removed
+- **Related tasks:** [Illumination correction](#illumination-correction), [Image alignment/registration](#image-alignmentregistration), [Spectral unmixing](#spectral-unmixing), [Image denoising](#image-denoising)
+
+### Image denoising
+
+- **Input:** Noisy image, e.g. IMC or MIBI images with hot pixels and shot noise
+- **Output:** Denoised image
+- **Related tasks:** [Background subtraction](#background-subtraction), [Spillover compensation](#spillover-compensation)
+
+### Intensity normalization
 
 - **Input:** Image
-- **Output:** Image with rescaled intensities, e.g. percentile clipping or CLAHE
-- **Related tasks:** [Cell segmentation](#cell-segmentation), [Pixel clustering](#pixel-clustering), [Interactive visualization](#interactive-visualization)
+- **Output:** Image with intensities rescaled per channel, e.g. by percentile clipping, so channels, cycles and images can be compared
+- **Related tasks:** [Contrast enhancement](#contrast-enhancement), [Pixel clustering](#pixel-clustering), [Cell segmentation](#cell-segmentation)
+
+### Contrast enhancement
+
+- **Input:** Image
+- **Output:** Image with enhanced local contrast, e.g. with CLAHE, for viewing or segmentation; quantification uses the image without contrast enhancement
+- **Related tasks:** [Intensity normalization](#intensity-normalization), [Cell segmentation](#cell-segmentation), [Interactive visualization](#interactive-visualization)
 
 ## Tissue and image QC
 
@@ -132,68 +151,12 @@ flowchart TB
 ### Image quality control
 
 - **Input:** Images per channel and imaging cycle, with acquisition metadata
-- **Output:** Report of signal-to-noise ratio, saturation, focus and staining quality per marker
-- **Related tasks:** [Artifact detection](#artifact-detection), [Background and autofluorescence subtraction](#background-and-autofluorescence-subtraction)
-
-## Registration
-
-### Image alignment/registration
-
-- **Input:** Set of images
-- **Output:** Stack of aligned images
-- **Related tasks:** [Cross-modality registration](#cross-modality-registration), [Image stitching](#image-stitching), [3D reconstruction](#3d-reconstruction)
-
-### Cross-modality registration
-
-- **Input:** Images of the same or adjacent sections from different modalities (e.g. H&E and immunofluorescence, protein and RNA)
-- **Output:** Transformation that maps one image onto the coordinate system of the other
-- **Related tasks:** [Image alignment/registration](#image-alignmentregistration), [Multimodal integration](#multimodal-integration), [3D reconstruction](#3d-reconstruction)
-
-## Segmentation
-
-### Cell segmentation
-
-- **Input:** Image with marker channel(s) for cell nuclei or cytoplasm
-- **Output:** Outlines of segmented cells/nuclei in the form of label image/mask or polygons
-- **Related tasks:** [Transcript-based segmentation](#transcript-based-segmentation), [Segmentation post-processing](#segmentation-post-processing), [Segmentation quality control](#segmentation-quality-control), [Ground truth annotation](#ground-truth-annotation)
-
-### Transcript-based segmentation
-
-- **Input:** Transcript table, optionally with a prior nucleus or cell segmentation
-- **Output:** Cell boundaries and the assignment of transcripts to cells
-- **Related tasks:** [Cell segmentation](#cell-segmentation), [Transcript assignment](#transcript-assignment)
-
-### Segmentation post-processing
-
-- **Input:** Label image/mask
-- **Output:** Refined label image/mask, e.g. expanded nuclei, matched nucleus and cell labels, small objects removed, labels merged across tile borders
-- **Related tasks:** [Cell segmentation](#cell-segmentation)
-
-### Segmentation quality control
-
-- **Input:** Label image/mask with the image and, for transcriptomics, the transcript table
-- **Output:** Metrics such as cell size distribution, tissue coverage and fraction of transcripts inside cells
-- **Related tasks:** [Cell segmentation](#cell-segmentation), [Transcript assignment](#transcript-assignment)
-
-### Pixel classification
-
-- **Input:** Image with a few manually labelled pixels
-- **Output:** Class probability map per pixel, e.g. tissue, background or a structure of interest
-- **Related tasks:** [Pixel clustering](#pixel-clustering), [Cell segmentation](#cell-segmentation), [Tissue detection](#tissue-detection)
-
-### Ground truth annotation
-
-- **Input:** Images
-- **Output:** Manually annotated masks, points or cell labels to train or evaluate models
-- **Related tasks:** [Model training and fine-tuning](#model-training-and-fine-tuning), [Segmentation quality control](#segmentation-quality-control)
-
-### Model training and fine-tuning
-
-- **Input:** Images with ground truth annotations, optionally a pretrained model
-- **Output:** Trained model, e.g. for segmentation or classification
-- **Related tasks:** [Ground truth annotation](#ground-truth-annotation), [Cell segmentation](#cell-segmentation), [Object classification](#object-classification)
+- **Output:** Report of signal-to-noise ratio, saturation, focus and staining quality per marker, and of tissue loss or detachment across imaging cycles
+- **Related tasks:** [Artifact detection](#artifact-detection), [Background subtraction](#background-subtraction)
 
 ## Transcript processing
+
+For commercial platforms such as Xenium, MERSCOPE and CosMx, spot detection and decoding, and usually a first filtering, run in the vendor software, which delivers a transcript table with quality scores.
 
 ### Spot detection
 
@@ -213,17 +176,61 @@ flowchart TB
 - **Output:** Filtered transcript table and an estimate of the false discovery rate
 - **Related tasks:** [Spot decoding](#spot-decoding), [Transcript assignment](#transcript-assignment)
 
-### Transcript assignment
-
-- **Input:** Transcript table and label image/mask or polygons
-- **Output:** Count matrix (cells × genes)
-- **Related tasks:** [Transcript-based segmentation](#transcript-based-segmentation), [Cell-level quality control](#cell-level-quality-control)
-
 ### Binning
 
 - **Input:** Transcript table
 - **Output:** Count matrix per spatial bin on a regular grid
 - **Related tasks:** [Segmentation-free analysis](#segmentation-free-analysis)
+
+## Segmentation
+
+### Pixel classification
+
+- **Input:** Image with a few manually labelled pixels
+- **Output:** Probability map per class, e.g. tissue, background or a structure of interest
+- **Related tasks:** [Pixel clustering](#pixel-clustering), [Cell segmentation](#cell-segmentation), [Tissue detection](#tissue-detection)
+
+### Cell segmentation
+
+- **Input:** Image with marker channel(s) for cell nuclei or cytoplasm
+- **Output:** Outlines of segmented cells/nuclei in the form of label image/mask or polygons
+- **Related tasks:** [Transcript-based segmentation](#transcript-based-segmentation), [Segmentation post-processing](#segmentation-post-processing), [Segmentation quality control](#segmentation-quality-control), [Ground truth annotation](#ground-truth-annotation)
+
+### Transcript-based segmentation
+
+- **Input:** Transcript table, optionally with a prior nucleus or cell segmentation
+- **Output:** Cell boundaries and the assignment of transcripts to cells
+- **Related tasks:** [Cell segmentation](#cell-segmentation), [Transcript assignment](#transcript-assignment)
+
+### Segmentation post-processing
+
+- **Input:** Label image/mask
+- **Output:** Refined label image/mask, e.g. expanded nuclei, matched nucleus and cell labels, small objects removed, labels merged across tile borders
+- **Related tasks:** [Cell segmentation](#cell-segmentation)
+
+### Transcript assignment
+
+- **Input:** Transcript table and label image/mask or polygons
+- **Output:** Count matrix (cells × genes)
+- **Related tasks:** [Transcript-based segmentation](#transcript-based-segmentation), [Lateral spillover correction](#lateral-spillover-correction), [Cell-level quality control](#cell-level-quality-control)
+
+### Segmentation quality control
+
+- **Input:** Label image/mask with the image and, for transcriptomics, the transcript table; optionally ground truth annotations
+- **Output:** Metrics such as cell size distribution, tissue coverage and fraction of transcripts inside cells; with ground truth, accuracy such as the F1 score at an IoU threshold
+- **Related tasks:** [Cell segmentation](#cell-segmentation), [Transcript assignment](#transcript-assignment), [Ground truth annotation](#ground-truth-annotation)
+
+### Ground truth annotation
+
+- **Input:** Images
+- **Output:** Manually annotated masks, points or cell labels to train or evaluate models
+- **Related tasks:** [Model training and fine-tuning](#model-training-and-fine-tuning), [Segmentation quality control](#segmentation-quality-control)
+
+### Model training and fine-tuning
+
+- **Input:** Images with ground truth annotations, optionally a pretrained model
+- **Output:** Trained model, e.g. for segmentation or classification
+- **Related tasks:** [Ground truth annotation](#ground-truth-annotation), [Cell segmentation](#cell-segmentation), [Object classification](#object-classification)
 
 ## Quantification and features
 
@@ -235,9 +242,9 @@ flowchart TB
 
 ### Lateral spillover correction
 
-- **Input:** Feature matrix and label image/mask
-- **Output:** Feature matrix with signal from neighboring cells removed
-- **Related tasks:** [Marker intensity quantification](#marker-intensity-quantification)
+- **Input:** Feature matrix or count matrix, with the label image/mask or polygons
+- **Output:** Matrix with signal or transcripts from neighboring cells removed (e.g. REDSEA for protein)
+- **Related tasks:** [Marker intensity quantification](#marker-intensity-quantification), [Transcript assignment](#transcript-assignment), [Transcript-based segmentation](#transcript-based-segmentation)
 
 ### Morphological feature extraction
 
@@ -255,21 +262,33 @@ flowchart TB
 
 - **Input:** Multiplexed image, normalized per channel
 - **Output:** Map of pixel clusters, each with a marker profile
-- **Related tasks:** [Pixel classification](#pixel-classification), [Clustering](#clustering)
+- **Related tasks:** [Pixel classification](#pixel-classification), [Intensity normalization](#intensity-normalization), [Clustering](#clustering)
 
 ## Cell-level analysis
 
 ### Cell-level quality control
 
 - **Input:** Count matrix or feature matrix with per-cell metrics
-- **Output:** Table without low-quality cells, e.g. cells with few transcripts, extreme size or low signal
-- **Related tasks:** [Transcript assignment](#transcript-assignment), [Marker intensity quantification](#marker-intensity-quantification), [Normalization and transformation](#normalization-and-transformation)
+- **Output:** Table without low-quality cells, e.g. cells with few transcripts, extreme size or low signal, cells outside the tissue or in artifact regions, and cells with many negative-control counts
+- **Related tasks:** [Transcript assignment](#transcript-assignment), [Marker intensity quantification](#marker-intensity-quantification), [Artifact detection](#artifact-detection), [Segmentation quality control](#segmentation-quality-control), [Normalization and transformation](#normalization-and-transformation)
 
 ### Normalization and transformation
 
 - **Input:** Count matrix or feature matrix
 - **Output:** Normalized matrix, e.g. by cell size or total counts, with a log or arcsinh transform and scaling
 - **Related tasks:** [Cell-level quality control](#cell-level-quality-control), [Batch correction](#batch-correction), [Clustering](#clustering)
+
+### Batch correction
+
+- **Input:** Normalized matrices from multiple samples or slides
+- **Output:** Matrix or embedding with technical differences between batches removed
+- **Related tasks:** [Same-modality integration](#same-modality-integration), [Normalization and transformation](#normalization-and-transformation)
+
+### Same-modality integration
+
+- **Input:** Data from multiple samples of the same modality
+- **Output:** Joint embedding of all samples, so cells can be clustered and typed together with shared labels
+- **Related tasks:** [Batch correction](#batch-correction), [Clustering](#clustering)
 
 ### Dimensionality reduction
 
@@ -299,7 +318,7 @@ flowchart TB
 
 - **Input:** Count matrix and an annotated reference dataset (e.g. single-cell RNA-seq)
 - **Output:** Cell type label and confidence per cell
-- **Related tasks:** [Cell typing](#cell-typing), [Multimodal integration](#multimodal-integration)
+- **Related tasks:** [Cell typing](#cell-typing), [Multimodal integration](#multimodal-integration), [Gene imputation](#gene-imputation)
 
 ### Object classification
 
@@ -307,31 +326,33 @@ flowchart TB
 - **Output:** Trained classifier and predicted class per cell
 - **Related tasks:** [Cell typing](#cell-typing), [Ground truth annotation](#ground-truth-annotation), [Model training and fine-tuning](#model-training-and-fine-tuning)
 
-## Integration
+## Cross-modality and 3D registration
 
-### Batch correction
+### Cross-modality registration
 
-- **Input:** Normalized matrices from multiple samples or slides
-- **Output:** Matrix or embedding with technical differences between batches removed
-- **Related tasks:** [Same-modality integration](#same-modality-integration), [Normalization and transformation](#normalization-and-transformation)
-
-### Same-modality integration
-
-- **Input:** Data from multiple samples of the same modality
-- **Output:** Joint table and embedding with shared cluster or cell type labels
-- **Related tasks:** [Batch correction](#batch-correction)
-
-### Multimodal integration
-
-- **Input:** Data from different modalities (e.g. RNA and protein) on the same or adjacent sections, in a shared coordinate system
-- **Output:** Joint representation per cell or region, e.g. a combined table or shared annotations
-- **Related tasks:** [Cross-modality registration](#cross-modality-registration), [Label transfer](#label-transfer)
+- **Input:** Images of the same or adjacent sections from different modalities (e.g. H&E and immunofluorescence, protein and RNA)
+- **Output:** Transformation that maps one image onto the coordinate system of the other
+- **Related tasks:** [Image alignment/registration](#image-alignmentregistration), [Multimodal integration](#multimodal-integration), [3D reconstruction](#3d-reconstruction)
 
 ### 3D reconstruction
 
 - **Input:** Set of 2D section images/SpatialData objects
 - **Output:** 3D volume or point cloud of the sections in one coordinate system
 - **Related tasks:** [Image alignment/registration](#image-alignmentregistration), [Cross-modality registration](#cross-modality-registration)
+
+## Integration
+
+### Multimodal integration
+
+- **Input:** Data from different modalities (e.g. RNA and protein) on the same or adjacent sections, in a shared coordinate system
+- **Output:** Joint representation per cell or region, e.g. a combined table or shared annotations
+- **Related tasks:** [Cross-modality registration](#cross-modality-registration), [Label transfer](#label-transfer), [Gene imputation](#gene-imputation)
+
+### Gene imputation
+
+- **Input:** Count matrix and a single-cell reference dataset
+- **Output:** Predicted expression of unmeasured genes per cell, with an estimate of uncertainty
+- **Related tasks:** [Label transfer](#label-transfer), [Multimodal integration](#multimodal-integration)
 
 ## Spatial analysis
 
@@ -374,8 +395,8 @@ flowchart TB
 ### Co-localization analysis
 
 - **Input:** Cell types or transcripts with spatial coordinates
-- **Output:** Co-occurrence statistics as a function of distance, e.g. Ripley's K
-- **Related tasks:** [Neighborhood enrichment analysis](#neighborhood-enrichment-analysis)
+- **Output:** Co-occurrence scores or cross-type K or L functions as a function of distance, computed from the coordinates rather than from the spatial graph
+- **Related tasks:** [Neighborhood enrichment analysis](#neighborhood-enrichment-analysis), [Distance-based analysis](#distance-based-analysis)
 
 ### Distance-based analysis
 
@@ -397,11 +418,13 @@ flowchart TB
 
 ### Differential analysis
 
-- **Input:** Annotated tables from samples in different conditions
-- **Output:** Differences in cell type abundance, expression or spatial organization between conditions
-- **Related tasks:** [Same-modality integration](#same-modality-integration), [Niche identification](#niche-identification)
+- **Input:** Annotated tables from several samples per condition, with sample and condition metadata
+- **Output:** Differences in cell type abundance, expression or spatial organization between conditions, tested with the sample as the unit (pseudobulk or mixed models) and corrected for multiple testing
+- **Related tasks:** [Same-modality integration](#same-modality-integration), [Batch correction](#batch-correction), [Niche identification](#niche-identification)
 
 ## Visualization and annotation
+
+These tasks are used at every stage, to inspect the data and check results.
 
 ### Region annotation
 
