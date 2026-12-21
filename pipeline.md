@@ -4,17 +4,17 @@ Analysis tasks for spatial omics data, grouped into stages. The chart shows the 
 
 ```mermaid
 flowchart TB
-    s1["<b>Data handling</b><br/>• Data import and format conversion<br/>• Pyramid generation"]
-    s2["<b>Image preprocessing</b><br/>• Image deconvolution<br/>• Z-projection and focus selection<br/>• Illumination correction<br/>• Image stitching<br/>• Image alignment/registration<br/>• Spectral unmixing<br/>• Spillover compensation<br/>• Background subtraction<br/>• Image denoising<br/>• Intensity normalization<br/>• Contrast enhancement"]
+    s1["<b>Data import</b><br/>• Data import and format conversion"]
+    s2["<b>Image preprocessing</b><br/>• Image deconvolution<br/>• Z-projection and focus selection<br/>• Illumination correction<br/>• Image stitching<br/>• Cycle registration<br/>• Spectral unmixing<br/>• Spillover compensation<br/>• Background subtraction<br/>• Image denoising<br/>• Intensity normalization<br/>• Contrast enhancement"]
     s3["<b>Tissue and image QC</b><br/>• Tissue detection<br/>• TMA dearraying<br/>• Artifact detection<br/>• Image quality control"]
-    s4["<b>Transcript processing</b><br/>• Spot detection<br/>• Spot decoding<br/>• Transcript filtering<br/>• Binning"]
+    s4["<b>Transcript processing</b><br/>• Spot detection<br/>• Spot decoding<br/>• Transcript quality control<br/>• Binning"]
     s5["<b>Segmentation</b><br/>• Pixel classification<br/>• Cell segmentation<br/>• Transcript-based segmentation<br/>• Segmentation post-processing<br/>• Transcript assignment<br/>• Segmentation quality control<br/>• Ground truth annotation<br/>• Model training and fine-tuning"]
     s6["<b>Quantification and features</b><br/>• Marker intensity quantification<br/>• Lateral spillover correction<br/>• Morphological feature extraction<br/>• Deep feature extraction<br/>• Pixel clustering"]
     s7["<b>Cell-level analysis</b><br/>• Cell-level quality control<br/>• Normalization and transformation<br/>• Batch correction<br/>• Same-modality integration<br/>• Dimensionality reduction<br/>• Clustering<br/>• Cell typing<br/>• Gating<br/>• Label transfer<br/>• Object classification"]
     s8["<b>Cross-modality and 3D registration</b><br/>• Cross-modality registration<br/>• 3D reconstruction"]
     s9["<b>Integration</b><br/>• Multimodal integration<br/>• Gene imputation"]
     s10["<b>Spatial analysis</b><br/>• Spatial graph construction<br/>• Neighborhood enrichment analysis<br/>• Niche identification<br/>• Spatial domain identification<br/>• Segmentation-free analysis<br/>• Spatially variable gene detection<br/>• Co-localization analysis<br/>• Distance-based analysis<br/>• Subcellular localization analysis<br/>• Cell-cell communication analysis<br/>• Differential analysis"]
-    s11["<b>Visualization and annotation</b><br/><i>used at every stage</i><br/>• Region annotation<br/>• Interactive visualization"]
+    s11["<b>Visualization and annotation</b><br/><i>used at every stage</i><br/>• Pyramid generation<br/>• Region annotation<br/>• Interactive visualization"]
     s1 --> s2
     s2 --> s3
     s3 --> s4
@@ -34,7 +34,7 @@ flowchart TB
 
 ## Stages
 
-1. [Data handling](#data-handling)
+1. [Data import](#data-import)
 2. [Image preprocessing](#image-preprocessing)
 3. [Tissue and image QC](#tissue-and-image-qc)
 4. [Transcript processing](#transcript-processing)
@@ -46,19 +46,13 @@ flowchart TB
 10. [Spatial analysis](#spatial-analysis)
 11. [Visualization and annotation](#visualization-and-annotation)
 
-## Data handling
+## Data import
 
 ### Data import and format conversion
 
 - **Input:** Raw instrument output: images, transcript tables, cell boundaries and metadata in vendor formats
 - **Output:** Data in a standard format (e.g. SpatialData, OME-Zarr) with pixel size and coordinate systems
 - **Related tasks:** [Pyramid generation](#pyramid-generation)
-
-### Pyramid generation
-
-- **Input:** Full-resolution image
-- **Output:** Multiscale image (image pyramid) for fast viewing and tiled processing
-- **Related tasks:** [Data import and format conversion](#data-import-and-format-conversion), [Interactive visualization](#interactive-visualization)
 
 ## Image preprocessing
 
@@ -84,9 +78,9 @@ flowchart TB
 
 - **Input:** Set of image tiles with information about their position
 - **Output:** Stitched image from image tiles
-- **Related tasks:** [Illumination correction](#illumination-correction), [Image alignment/registration](#image-alignmentregistration)
+- **Related tasks:** [Illumination correction](#illumination-correction), [Cycle registration](#cycle-registration)
 
-### Image alignment/registration
+### Cycle registration
 
 - **Input:** Images of the same section from different imaging cycles, each with a reference channel (e.g. the nuclear stain)
 - **Output:** Transformation of each cycle into a common coordinate system, optionally applied to give registered images
@@ -108,7 +102,7 @@ flowchart TB
 
 - **Input:** Image with marker channels, optionally with background or blank imaging cycles
 - **Output:** Image with background and autofluorescence signal removed
-- **Related tasks:** [Illumination correction](#illumination-correction), [Image alignment/registration](#image-alignmentregistration), [Spectral unmixing](#spectral-unmixing), [Image denoising](#image-denoising)
+- **Related tasks:** [Illumination correction](#illumination-correction), [Cycle registration](#cycle-registration), [Spectral unmixing](#spectral-unmixing), [Image denoising](#image-denoising)
 
 ### Image denoising
 
@@ -168,13 +162,13 @@ For commercial platforms such as Xenium, MERSCOPE and CosMx, spot detection and 
 
 - **Input:** Spot intensities across imaging cycles and channels, and a codebook
 - **Output:** Transcript table with gene identity, coordinates and a quality score
-- **Related tasks:** [Spot detection](#spot-detection), [Transcript filtering](#transcript-filtering)
+- **Related tasks:** [Spot detection](#spot-detection), [Transcript quality control](#transcript-quality-control)
 
-### Transcript filtering
+### Transcript quality control
 
-- **Input:** Transcript table with quality scores, including negative control probes and blank codewords
-- **Output:** Filtered transcript table and an estimate of the false discovery rate
-- **Related tasks:** [Spot decoding](#spot-decoding), [Transcript assignment](#transcript-assignment)
+- **Input:** Transcript table, or the counts per cell after transcript assignment, with negative control probes and, depending on the platform, blank codewords and quality scores
+- **Output:** Background level estimated from the negative control probes, with outlier probes left out; per gene and per field of view, the signal relative to that background, with genes and fields of view near background flagged; optionally a filtered transcript table and an estimate of the false discovery rate
+- **Related tasks:** [Spot decoding](#spot-decoding), [Transcript assignment](#transcript-assignment), [Cell-level quality control](#cell-level-quality-control)
 
 ### Binning
 
@@ -255,7 +249,7 @@ For commercial platforms such as Xenium, MERSCOPE and CosMx, spot detection and 
 ### Deep feature extraction
 
 - **Input:** Image patches around each cell
-- **Output:** Embedding per cell from a pretrained neural network
+- **Output:** Embedding per cell from a pretrained neural network applied to the image
 - **Related tasks:** [Morphological feature extraction](#morphological-feature-extraction), [Clustering](#clustering), [Object classification](#object-classification)
 
 ### Pixel clustering
@@ -270,7 +264,7 @@ For commercial platforms such as Xenium, MERSCOPE and CosMx, spot detection and 
 
 - **Input:** Count matrix or feature matrix with per-cell metrics
 - **Output:** Table without low-quality cells, e.g. cells with few transcripts, extreme size or low signal, cells outside the tissue or in artifact regions, and cells with many negative-control counts
-- **Related tasks:** [Transcript assignment](#transcript-assignment), [Marker intensity quantification](#marker-intensity-quantification), [Artifact detection](#artifact-detection), [Segmentation quality control](#segmentation-quality-control), [Normalization and transformation](#normalization-and-transformation)
+- **Related tasks:** [Transcript assignment](#transcript-assignment), [Transcript quality control](#transcript-quality-control), [Marker intensity quantification](#marker-intensity-quantification), [Artifact detection](#artifact-detection), [Segmentation quality control](#segmentation-quality-control), [Normalization and transformation](#normalization-and-transformation)
 
 ### Normalization and transformation
 
@@ -280,8 +274,8 @@ For commercial platforms such as Xenium, MERSCOPE and CosMx, spot detection and 
 
 ### Batch correction
 
-- **Input:** Normalized matrices from multiple samples or slides
-- **Output:** Matrix or embedding with technical differences between batches removed
+- **Input:** Normalized matrices from multiple samples or slides, or raw counts for models such as scVI
+- **Output:** Matrix or embedding with technical differences between batches removed, e.g. with Harmony or scVI
 - **Related tasks:** [Same-modality integration](#same-modality-integration), [Normalization and transformation](#normalization-and-transformation)
 
 ### Same-modality integration
@@ -292,8 +286,8 @@ For commercial platforms such as Xenium, MERSCOPE and CosMx, spot detection and 
 
 ### Dimensionality reduction
 
-- **Input:** Normalized matrix
-- **Output:** Low-dimensional embedding, e.g. PCA or UMAP
+- **Input:** Normalized matrix, or raw counts for models such as scVI
+- **Output:** Low-dimensional embedding, e.g. PCA or a learned embedding from a neural network such as scVI; UMAP for viewing
 - **Related tasks:** [Clustering](#clustering), [Batch correction](#batch-correction)
 
 ### Clustering
@@ -332,13 +326,13 @@ For commercial platforms such as Xenium, MERSCOPE and CosMx, spot detection and 
 
 - **Input:** Images of the same or adjacent sections from different modalities (e.g. H&E and immunofluorescence, protein and RNA)
 - **Output:** Transformation that maps one image onto the coordinate system of the other
-- **Related tasks:** [Image alignment/registration](#image-alignmentregistration), [Multimodal integration](#multimodal-integration), [3D reconstruction](#3d-reconstruction)
+- **Related tasks:** [Cycle registration](#cycle-registration), [Multimodal integration](#multimodal-integration), [3D reconstruction](#3d-reconstruction)
 
 ### 3D reconstruction
 
 - **Input:** Set of 2D section images/SpatialData objects
 - **Output:** 3D volume or point cloud of the sections in one coordinate system
-- **Related tasks:** [Image alignment/registration](#image-alignmentregistration), [Cross-modality registration](#cross-modality-registration)
+- **Related tasks:** [Cross-modality registration](#cross-modality-registration), [Z-projection and focus selection](#z-projection-and-focus-selection)
 
 ## Integration
 
@@ -424,7 +418,13 @@ For commercial platforms such as Xenium, MERSCOPE and CosMx, spot detection and 
 
 ## Visualization and annotation
 
-These tasks are used at every stage, to inspect the data and check results.
+These tasks are used at every stage: pyramid generation whenever a new image is written, and visualization and annotation to inspect the data and check results.
+
+### Pyramid generation
+
+- **Input:** Any full-resolution image, e.g. after import, stitching or preprocessing
+- **Output:** Multiscale image (image pyramid) for fast viewing and tiled processing
+- **Related tasks:** [Data import and format conversion](#data-import-and-format-conversion), [Interactive visualization](#interactive-visualization)
 
 ### Region annotation
 

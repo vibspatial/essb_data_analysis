@@ -10,6 +10,7 @@ Terms for spatial omics data analysis, grouped by category. Each term has a defi
 - [Image analysis](#image-analysis)
 - [Downstream analysis](#downstream-analysis)
 - [Data types](#data-types)
+- [Computing and good practice](#computing-and-good-practice)
 
 ## Technology
 
@@ -367,7 +368,7 @@ A part of the sample selected for imaging or analysis, e.g. a tumor area or a ti
 
 One iteration of staining or hybridization, imaging and signal removal in a cyclic imaging experiment; each cycle adds a set of markers or barcode bits.
 
-**Related:** [cyclic immunofluorescence](#cyclic-immunofluorescence) · [signal removal (bleaching, elution)](#signal-removal-bleaching-elution) · [reference channel](#reference-channel) · [alignment/registration](#alignmentregistration)
+**Related:** [cyclic immunofluorescence](#cyclic-immunofluorescence) · [signal removal (bleaching, elution)](#signal-removal-bleaching-elution) · [reference channel](#reference-channel) · [image registration](#image-registration)
 
 ### channel
 
@@ -389,7 +390,7 @@ A channel imaged in every cycle, usually the nuclear stain, used to register the
 
 *Also in: Image analysis*
 
-**Related:** [nuclear stain (e.g. DAPI)](#nuclear-stain-eg-dapi) · [imaging cycle / round](#imaging-cycle--round) · [alignment/registration](#alignmentregistration)
+**Related:** [nuclear stain (e.g. DAPI)](#nuclear-stain-eg-dapi) · [imaging cycle / round](#imaging-cycle--round) · [image registration](#image-registration)
 
 ### nuclear stain (e.g. DAPI)
 
@@ -489,7 +490,7 @@ Single pixels with abnormally high values caused by detector defects or noise, c
 
 A shift or blur between channels because the optics focus different wavelengths slightly differently, which misaligns signals across colors.
 
-**Related:** [optical channel](#optical-channel) · [alignment/registration](#alignmentregistration)
+**Related:** [optical channel](#optical-channel) · [image registration](#image-registration)
 
 ### uneven illumination (vignetting, shading)
 
@@ -531,62 +532,6 @@ A fluorescence image of tissue stained with antibodies carrying fluorophores, di
 
 ## Image analysis
 
-### count matrix
-
-A table with one row per cell, spot or bin and one column per gene, holding the number of transcripts detected; the main input for downstream analysis of transcriptomics data.
-
-**Related:** [transcript assignment](#transcript-assignment) · [feature matrix](#feature-matrix) · [AnnData](#anndata) · [normalization](#normalization)
-
-### feature matrix
-
-A table with one row per cell or other object and one column per feature, e.g. mean marker intensities, shape measures or embeddings.
-
-*Also in: Downstream analysis*
-
-**Related:** [count matrix](#count-matrix) · [marker intensity quantification](#marker-intensity-quantification) · [morphological features](#morphological-features) · [AnnData](#anndata)
-
-### spatial coordinates
-
-The position of a cell, transcript or other object in the sample, in pixels or physical units within a coordinate system.
-
-**Related:** [centroid](#centroid) · [coordinate system](#coordinate-system) · [transcript table](#transcript-table)
-
-### centroid
-
-The center point of a segmented object, often used as the position of a cell in spatial analysis.
-
-**Related:** [spatial coordinates](#spatial-coordinates) · [label image/mask](#label-imagemask) · [spatial graph](#spatial-graph)
-
-### label image/mask
-
-An image in which each pixel holds an integer identifying the object it belongs to (0 for background), used to store segmentation results; a binary mask only separates foreground from background.
-
-**Related:** [segmentation](#segmentation) · [polygons](#polygons) · [rasterization / vectorization](#rasterization--vectorization) · [SpatialData elements (images, labels, points, shapes, tables)](#spatialdata-elements-images-labels-points-shapes-tables)
-
-### polygons
-
-Vector outlines of objects such as cells or regions, stored as lists of vertex coordinates instead of pixels.
-
-**Related:** [label image/mask](#label-imagemask) · [rasterization / vectorization](#rasterization--vectorization) · [GeoDataFrame](#geodataframe) · [GeoJSON](#geojson)
-
-### bounding box
-
-The smallest rectangle, or box in 3D, that contains an object or region, used for cropping and spatial queries.
-
-**Related:** [object detection](#object-detection) · [region of interest](#region-of-interest) · [polygons](#polygons)
-
-### metadata
-
-Information that describes the data, such as pixel size, channel names, acquisition settings, sample information and processing steps.
-
-**Related:** [pixel size](#pixel-size) · [coordinate system](#coordinate-system) · [OME-TIFF](#ome-tiff) · [reproducibility](#reproducibility) · [MITI](#miti)
-
-### annotations
-
-Labels added to the data by people or algorithms, such as cell types, regions or quality flags.
-
-**Related:** [ground truth](#ground-truth) · [region of interest](#region-of-interest) · [cell typing](#cell-typing)
-
 ### pyramid generation
 
 Building a multiscale image (image pyramid) by repeatedly downsampling the full-resolution image, so it can be viewed and processed quickly at any zoom level.
@@ -599,7 +544,7 @@ Building a multiscale image (image pyramid) by repeatedly downsampling the full-
 
 Steps that correct and prepare raw images before analysis, such as illumination correction, stitching, registration of imaging cycles, background subtraction and denoising.
 
-**Related:** [illumination correction (flat-field correction)](#illumination-correction-flat-field-correction) · [background subtraction](#background-subtraction) · [image denoising](#image-denoising) · [image stitching](#image-stitching) · [alignment/registration](#alignmentregistration)
+**Related:** [illumination correction (flat-field correction)](#illumination-correction-flat-field-correction) · [background subtraction](#background-subtraction) · [image denoising](#image-denoising) · [image stitching](#image-stitching) · [image registration](#image-registration)
 
 ### illumination correction (flat-field correction)
 
@@ -779,9 +724,9 @@ Converting between vector geometries (points, polygons) and raster images (pixel
 
 **Related:** [label image/mask](#label-imagemask) · [polygons](#polygons) · [SpatialData elements (images, labels, points, shapes, tables)](#spatialdata-elements-images-labels-points-shapes-tables)
 
-### alignment/registration
+### image registration
 
-Finding the transformation that maps one image or dataset onto another so the same structures overlap, e.g. across imaging cycles, sections or modalities.
+Finding the transformation that maps one image or dataset onto another so the same structures overlap, e.g. across imaging cycles, sections or modalities. Also called alignment, especially for consecutive sections in spatial transcriptomics.
 
 **Related:** [rigid / affine / non-rigid transformation](#rigid--affine--non-rigid-transformation) · [landmark-based registration](#landmark-based-registration) · [cross-modality registration](#cross-modality-registration) · [reference channel](#reference-channel) · [coordinate transformation](#coordinate-transformation)
 
@@ -789,37 +734,37 @@ Finding the transformation that maps one image or dataset onto another so the sa
 
 Classes of transformations used in registration: rigid allows rotation and translation, affine also allows scaling and shearing, and non-rigid allows local deformations.
 
-**Related:** [alignment/registration](#alignmentregistration) · [coordinate transformation](#coordinate-transformation)
+**Related:** [image registration](#image-registration) · [coordinate transformation](#coordinate-transformation)
 
 ### landmark-based registration
 
 Registration that computes the transformation from matching points (landmarks) identified in both images, by hand or automatically.
 
-**Related:** [alignment/registration](#alignmentregistration) · [cross-modality registration](#cross-modality-registration)
+**Related:** [image registration](#image-registration) · [cross-modality registration](#cross-modality-registration)
 
 ### cross-modality registration
 
 Registration of images from different modalities, e.g. H&E with immunofluorescence or protein with RNA images, in which the same structures look different.
 
-**Related:** [alignment/registration](#alignmentregistration) · [spatial multi-omics](#spatial-multi-omics) · [multimodal integration](#multimodal-integration) · [H&E image](#he-image)
+**Related:** [image registration](#image-registration) · [spatial multi-omics](#spatial-multi-omics) · [multimodal integration](#multimodal-integration) · [H&E image](#he-image)
 
 ### 3D reconstruction
 
 Building a 3D representation of a tissue from serial 2D sections or z-stacks by registering them and stacking them in one coordinate system.
 
-**Related:** [serial sections](#serial-sections) · [z-stack](#z-stack) · [alignment/registration](#alignmentregistration)
+**Related:** [serial sections](#serial-sections) · [z-stack](#z-stack) · [image registration](#image-registration)
 
 ### object detection
 
 Locating objects in an image, usually with a bounding box or center point, without necessarily outlining their exact shape.
 
-**Related:** [bounding box](#bounding-box) · [spot detection](#spot-detection) · [segmentation](#segmentation) · [tracking](#tracking)
+**Related:** [bounding box](#bounding-box) · [spot detection](#spot-detection) · [segmentation](#segmentation) · [object tracking](#object-tracking)
 
-### tracking
+### object tracking
 
-Following the same objects, e.g. cells, over time in time-lapse images.
+Following the same objects, e.g. cells, over time in time-lapse images. Fixed tissue has no time axis, but the same matching of objects can link 2D segmentations across z-planes or serial sections into 3D objects.
 
-**Related:** [object detection](#object-detection)
+**Related:** [object detection](#object-detection) · [z-stack](#z-stack) · [3D reconstruction](#3d-reconstruction)
 
 ### feature extraction
 
@@ -847,11 +792,11 @@ Shape and size measures of segmented objects, such as area, perimeter, eccentric
 
 ### deep features / embeddings
 
-Numeric vectors that a neural network computes from an image patch or cell, capturing visual patterns that can be used for clustering or classification.
+Numeric vectors that a neural network computes for a cell, spot or region, capturing its main patterns in a few dimensions. They can come from the image (e.g. a patch around each cell), from the expression profile (e.g. scVI, or single-cell foundation models such as scGPT or Nicheformer), or from both, optionally including the cell's spatial neighbors; used for clustering, classification, label transfer and integration.
 
 *Also in: Downstream analysis*
 
-**Related:** [feature extraction](#feature-extraction) · [neural network](#neural-network) · [foundation model](#foundation-model) · [clustering](#clustering)
+**Related:** [feature extraction](#feature-extraction) · [neural network](#neural-network) · [foundation model](#foundation-model) · [clustering](#clustering) · [dimensionality reduction](#dimensionality-reduction)
 
 ### pixel classification
 
@@ -885,30 +830,6 @@ Reference data taken to be correct, usually manual annotations, used to train mo
 
 **Related:** [annotations](#annotations) · [fine-tuning](#fine-tuning) · [benchmarking](#benchmarking)
 
-### pretrained model
-
-A model already trained on large datasets that can be used directly or fine-tuned, e.g. a generalist cell segmentation model.
-
-*Also in: Downstream analysis*
-
-**Related:** [fine-tuning](#fine-tuning) · [foundation model](#foundation-model) · [deep learning](#deep-learning)
-
-### fine-tuning
-
-Training a pretrained model further on a small set of annotated data from one's own images, to improve its results on them.
-
-*Also in: Downstream analysis*
-
-**Related:** [pretrained model](#pretrained-model) · [ground truth](#ground-truth)
-
-### foundation model
-
-A large model trained on very broad data, often without labels, whose representations can be adapted to many tasks (e.g. pathology or single-cell foundation models).
-
-*Also in: Downstream analysis*
-
-**Related:** [pretrained model](#pretrained-model) · [deep features / embeddings](#deep-features--embeddings)
-
 ### spot detection
 
 Finding the positions of small, bright, diffraction-limited spots in an image, such as single RNA molecules or amplification products.
@@ -941,13 +862,13 @@ The expected fraction of false detections among the reported ones, e.g. estimate
 
 *Also in: Downstream analysis*
 
-**Related:** [blank codeword](#blank-codeword) · [negative control probe](#negative-control-probe) · [quality score](#quality-score) · [transcript filtering](#transcript-filtering)
+**Related:** [blank codeword](#blank-codeword) · [negative control probe](#negative-control-probe) · [quality score](#quality-score) · [transcript quality control](#transcript-quality-control)
 
-### transcript filtering
+### transcript quality control
 
-Removing unreliable detections from a transcript table, e.g. those with a low quality score, those outside the tissue and those of control probes, and estimating the false discovery rate of the detections that remain.
+Checking how reliable the detected transcripts are, mainly against the background measured by negative control probes: per gene (is it detected above background?), per field of view and per sample. Where the platform gives quality scores, also removing low-quality detections and estimating the false discovery rate. Removing low-quality cells is part of cell-level quality control.
 
-**Related:** [quality score](#quality-score) · [false discovery rate](#false-discovery-rate) · [negative control probe](#negative-control-probe) · [blank codeword](#blank-codeword)
+**Related:** [negative control probe](#negative-control-probe) · [background](#background) · [quality score](#quality-score) · [false discovery rate](#false-discovery-rate) · [blank codeword](#blank-codeword) · [quality control](#quality-control)
 
 ### transcript assignment
 
@@ -969,11 +890,19 @@ Aggregating transcripts or spots on a regular grid of square bins, giving a coun
 
 **Related:** [count matrix](#count-matrix) · [segmentation-free analysis](#segmentation-free-analysis) · [sequencing-based spatial transcriptomics](#sequencing-based-spatial-transcriptomics)
 
+### interactive visualization
+
+Exploring images, segmentations, transcripts and tables in a viewer that supports zooming, panning and selection, e.g. napari or Vitessce.
+
+*Also in: Downstream analysis*
+
+**Related:** [multiscale image (image pyramid)](#multiscale-image-image-pyramid) · [annotations](#annotations) · [SpatialData](#spatialdata)
+
+## Downstream analysis
+
 ### cell typing
 
 Assigning a cell type, and often a cell state, to each cell based on its measured gene or protein profile; in spatial proteomics usually called cell phenotyping.
-
-*Also in: Downstream analysis*
 
 **Related:** [clustering](#clustering) · [marker gene](#marker-gene) · [gating](#gating) · [label transfer](#label-transfer) · [object classification](#object-classification)
 
@@ -981,15 +910,11 @@ Assigning a cell type, and often a cell state, to each cell based on its measure
 
 Classifying cells by setting thresholds on one or two markers at a time, as in flow cytometry, to call them positive or negative and define phenotypes.
 
-*Also in: Downstream analysis*
-
 **Related:** [marker positivity](#marker-positivity) · [cell typing](#cell-typing) · [arcsinh transformation](#arcsinh-transformation)
 
 ### marker positivity
 
 Whether a cell counts as positive for a marker, i.e. above a threshold that separates true expression from background.
-
-*Also in: Downstream analysis*
 
 **Related:** [gating](#gating) · [marker](#marker) · [lateral spillover](#lateral-spillover)
 
@@ -997,23 +922,11 @@ Whether a cell counts as positive for a marker, i.e. above a threshold that sepa
 
 Grouping cells, pixels or spots with similar profiles without predefined labels, e.g. with Leiden, k-means or FlowSOM.
 
-*Also in: Downstream analysis*
-
 **Related:** [cell typing](#cell-typing) · [dimensionality reduction](#dimensionality-reduction) · [pixel clustering](#pixel-clustering) · [cellular neighborhood](#cellular-neighborhood)
-
-### quality control
-
-Checking the data at each step (images, segmentation, transcripts, cells) and removing or flagging low-quality parts before analysis.
-
-*Also in: Downstream analysis*
-
-**Related:** [artifact detection](#artifact-detection) · [segmentation quality control](#segmentation-quality-control) · [false discovery rate](#false-discovery-rate)
 
 ### spatial domain
 
 A larger, usually contiguous tissue region with a consistent expression profile or cell composition, e.g. a cortical layer or the tumor stroma; usually found from expression with spatial smoothing, without cell typing first.
-
-*Also in: Downstream analysis*
 
 **Related:** [niche](#niche) · [cellular neighborhood](#cellular-neighborhood) · [segmentation-free analysis](#segmentation-free-analysis)
 
@@ -1021,15 +934,11 @@ A larger, usually contiguous tissue region with a consistent expression profile 
 
 The local environment of a cell: the cell types and signals around it. The term is also used for a recurring type of local environment, which this glossary calls a cellular neighborhood.
 
-*Also in: Downstream analysis*
-
 **Related:** [cellular neighborhood](#cellular-neighborhood) · [spatial domain](#spatial-domain) · [spatial graph](#spatial-graph)
 
 ### cellular neighborhood
 
 A recurring type of local environment: a group of cells whose surroundings have a similar cell type composition, found by clustering, for each cell, the cell types of its nearest spatial neighbors; requires cell typing first.
-
-*Also in: Downstream analysis*
 
 **Related:** [niche](#niche) · [spatial graph](#spatial-graph) · [clustering](#clustering)
 
@@ -1044,80 +953,6 @@ Whether two signals, molecules or cell types occur at the same place more often 
 Where in the cell a molecule is found, e.g. in the nucleus, in the cytoplasm or near the membrane.
 
 **Related:** [co-localization](#co-localization) · [transcript](#transcript) · [resolution levels (multicellular, single-cell, subcellular)](#resolution-levels-multicellular-single-cell-subcellular)
-
-### deep learning
-
-Machine learning with neural networks of many layers, which learn features directly from data such as images; used e.g. for segmentation, classification and denoising.
-
-*Also in: Downstream analysis*
-
-**Related:** [neural network](#neural-network) · [pretrained model](#pretrained-model) · [foundation model](#foundation-model)
-
-### neural network
-
-A model built from layers of connected units with learned weights, which maps inputs such as images to outputs such as masks or classes.
-
-*Also in: Downstream analysis*
-
-**Related:** [deep learning](#deep-learning) · [deep features / embeddings](#deep-features--embeddings)
-
-### benchmarking
-
-Systematically comparing methods or technologies on the same data with agreed metrics, to find out which works best for a task.
-
-*Also in: Downstream analysis*
-
-**Related:** [ground truth](#ground-truth) · [reproducibility](#reproducibility)
-
-### reproducibility
-
-Whether the same results are obtained when an analysis is repeated on the same data with the same code. Getting consistent results on new data with the same protocol is often called replicability.
-
-*Also in: Downstream analysis*
-
-**Related:** [benchmarking](#benchmarking) · [metadata](#metadata) · [pipeline](#pipeline) · [container](#container)
-
-### biological replicate vs technical replicate
-
-Biological replicates are independent samples, e.g. different animals or patients, and capture biological variation; technical replicates are repeated measurements of the same sample and capture technical variation.
-
-*Also in: Downstream analysis*
-
-**Related:** [multi-sample analysis](#multi-sample-analysis) · [batch effect](#batch-effect) · [reproducibility](#reproducibility)
-
-### interactive visualization
-
-Exploring images, segmentations, transcripts and tables in a viewer that supports zooming, panning and selection, e.g. napari or Vitessce.
-
-*Also in: Downstream analysis*
-
-**Related:** [multiscale image (image pyramid)](#multiscale-image-image-pyramid) · [annotations](#annotations) · [SpatialData](#spatialdata)
-
-### pipeline
-
-A fixed sequence of processing steps that turns raw data into results, usually automated and run end to end.
-
-*Also in: Downstream analysis*
-
-**Related:** [workflow](#workflow) · [reproducibility](#reproducibility) · [container](#container)
-
-### workflow
-
-The ordered steps of an analysis, possibly including manual and interactive steps; automated workflows are often run with a workflow manager such as Snakemake or Nextflow.
-
-*Also in: Downstream analysis*
-
-**Related:** [pipeline](#pipeline) · [reproducibility](#reproducibility)
-
-### container
-
-A packaged software environment, e.g. a Docker or Apptainer image, that contains an application and all its dependencies, so it runs the same on any machine.
-
-*Also in: Downstream analysis*
-
-**Related:** [reproducibility](#reproducibility) · [pipeline](#pipeline)
-
-## Downstream analysis
 
 ### marker gene
 
@@ -1277,6 +1112,62 @@ Analysis across several samples, e.g. patients or conditions, that accounts for 
 
 ## Data types
 
+### count matrix
+
+A table with one row per cell, spot or bin and one column per gene, holding the number of transcripts detected; the main input for downstream analysis of transcriptomics data.
+
+**Related:** [transcript assignment](#transcript-assignment) · [feature matrix](#feature-matrix) · [AnnData](#anndata) · [normalization](#normalization)
+
+### feature matrix
+
+A table with one row per cell or other object and one column per feature, e.g. mean marker intensities, shape measures or embeddings.
+
+*Also in: Downstream analysis*
+
+**Related:** [count matrix](#count-matrix) · [marker intensity quantification](#marker-intensity-quantification) · [morphological features](#morphological-features) · [AnnData](#anndata)
+
+### spatial coordinates
+
+The position of a cell, transcript or other object in the sample, in pixels or physical units within a coordinate system.
+
+**Related:** [centroid](#centroid) · [coordinate system](#coordinate-system) · [transcript table](#transcript-table)
+
+### centroid
+
+The center point of a segmented object, often used as the position of a cell in spatial analysis.
+
+**Related:** [spatial coordinates](#spatial-coordinates) · [label image/mask](#label-imagemask) · [spatial graph](#spatial-graph)
+
+### label image/mask
+
+An image in which each pixel holds an integer identifying the object it belongs to (0 for background), used to store segmentation results; a binary mask only separates foreground from background.
+
+**Related:** [segmentation](#segmentation) · [polygons](#polygons) · [rasterization / vectorization](#rasterization--vectorization) · [SpatialData elements (images, labels, points, shapes, tables)](#spatialdata-elements-images-labels-points-shapes-tables)
+
+### polygons
+
+Vector outlines of objects such as cells or regions, stored as lists of vertex coordinates instead of pixels.
+
+**Related:** [label image/mask](#label-imagemask) · [rasterization / vectorization](#rasterization--vectorization) · [GeoDataFrame](#geodataframe) · [GeoJSON](#geojson)
+
+### bounding box
+
+The smallest rectangle, or box in 3D, that contains an object or region, used for cropping and spatial queries.
+
+**Related:** [object detection](#object-detection) · [region of interest](#region-of-interest) · [polygons](#polygons)
+
+### annotations
+
+Labels added to the data by people or algorithms, such as cell types, regions or quality flags.
+
+**Related:** [ground truth](#ground-truth) · [region of interest](#region-of-interest) · [cell typing](#cell-typing)
+
+### metadata
+
+Information that describes the data, such as pixel size, channel names, acquisition settings, sample information and processing steps.
+
+**Related:** [pixel size](#pixel-size) · [coordinate system](#coordinate-system) · [OME-TIFF](#ome-tiff) · [reproducibility](#reproducibility) · [MITI](#miti)
+
 ### AnnData
 
 A Python data structure for annotated matrices: a cells × features matrix with tables annotating the cells and the features; the standard table format of the scverse ecosystem, saved as h5ad or Zarr.
@@ -1313,7 +1204,7 @@ A mapping between coordinate systems, e.g. a scaling, translation, rotation or a
 
 *Also in: Image analysis*
 
-**Related:** [coordinate system](#coordinate-system) · [rigid / affine / non-rigid transformation](#rigid--affine--non-rigid-transformation) · [alignment/registration](#alignmentregistration)
+**Related:** [coordinate system](#coordinate-system) · [rigid / affine / non-rigid transformation](#rigid--affine--non-rigid-transformation) · [image registration](#image-registration)
 
 ### region key / instance key
 
@@ -1411,18 +1302,88 @@ Guidelines for making data Findable, Accessible, Interoperable and Reusable, e.g
 
 **Related:** [metadata](#metadata) · [MITI](#miti) · [OME-Zarr](#ome-zarr)
 
+## Computing and good practice
+
+### deep learning
+
+Machine learning with neural networks of many layers, which learn features directly from data such as images; used e.g. for segmentation, classification and denoising.
+
+**Related:** [neural network](#neural-network) · [pretrained model](#pretrained-model) · [foundation model](#foundation-model)
+
+### neural network
+
+A model built from layers of connected units with learned weights, which maps inputs such as images to outputs such as masks or classes.
+
+**Related:** [deep learning](#deep-learning) · [deep features / embeddings](#deep-features--embeddings)
+
+### pretrained model
+
+A model already trained on large datasets that can be used directly or fine-tuned, e.g. a generalist cell segmentation model.
+
+**Related:** [fine-tuning](#fine-tuning) · [foundation model](#foundation-model) · [deep learning](#deep-learning)
+
+### fine-tuning
+
+Training a pretrained model further on a small set of annotated data from one's own images, to improve its results on them.
+
+**Related:** [pretrained model](#pretrained-model) · [ground truth](#ground-truth)
+
+### foundation model
+
+A large model trained on very broad data, often without labels, whose representations can be adapted to many tasks (e.g. pathology or single-cell foundation models).
+
+**Related:** [pretrained model](#pretrained-model) · [deep features / embeddings](#deep-features--embeddings)
+
+### quality control
+
+Checking the data at each step (images, segmentation, transcripts, cells) and removing or flagging low-quality parts before analysis.
+
+**Related:** [artifact detection](#artifact-detection) · [segmentation quality control](#segmentation-quality-control) · [false discovery rate](#false-discovery-rate)
+
+### benchmarking
+
+Systematically comparing methods or technologies on the same data with agreed metrics, to find out which works best for a task.
+
+**Related:** [ground truth](#ground-truth) · [reproducibility](#reproducibility)
+
+### reproducibility
+
+Whether the same results are obtained when an analysis is repeated on the same data with the same code. Getting consistent results on new data with the same protocol is often called replicability.
+
+**Related:** [benchmarking](#benchmarking) · [metadata](#metadata) · [pipeline](#pipeline) · [container](#container)
+
+### biological replicate vs technical replicate
+
+Biological replicates are independent samples, e.g. different animals or patients, and capture biological variation; technical replicates are repeated measurements of the same sample and capture technical variation.
+
+**Related:** [multi-sample analysis](#multi-sample-analysis) · [batch effect](#batch-effect) · [reproducibility](#reproducibility)
+
+### pipeline
+
+A fixed sequence of processing steps that turns raw data into results, usually automated and run end to end.
+
+**Related:** [workflow](#workflow) · [reproducibility](#reproducibility) · [container](#container)
+
+### workflow
+
+The ordered steps of an analysis, possibly including manual and interactive steps; automated workflows are often run with a workflow manager such as Snakemake or Nextflow.
+
+**Related:** [pipeline](#pipeline) · [reproducibility](#reproducibility)
+
+### container
+
+A packaged software environment, e.g. a Docker or Apptainer image, that contains an application and all its dependencies, so it runs the same on any machine.
+
+**Related:** [reproducibility](#reproducibility) · [pipeline](#pipeline)
+
 ### lazy loading
 
 Reading data from disk only when it is needed, instead of loading everything into memory at once.
-
-*Also in: Image analysis*
 
 **Related:** [out-of-core processing](#out-of-core-processing) · [Dask](#dask) · [Zarr](#zarr)
 
 ### out-of-core processing
 
 Processing data larger than memory by reading and computing it in chunks from disk.
-
-*Also in: Image analysis*
 
 **Related:** [lazy loading](#lazy-loading) · [chunk](#chunk) · [Dask](#dask) · [tiling](#tiling)
