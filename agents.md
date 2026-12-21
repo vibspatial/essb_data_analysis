@@ -1,8 +1,15 @@
 ## Repository
 
-This repository holds a draft vocabulary and task list for spatial omics data
-analysis, in `Draft for basic vocabulary and task list.xlsx`, and Python code
-that works with it.
+This repository holds a vocabulary and task list for spatial omics data
+analysis, and Python code that works with them:
+
+- `vocabulary.md`: terms, with their category, definition and linked terms.
+- `tasks.md`: analysis tasks, with their input, output and related tasks.
+
+Edit these Markdown files. Each table row is one line without column padding,
+so a diff shows exactly the rows that changed; keep it that way.
+`Draft for basic vocabulary and task list.xlsx` is the original draft they
+started from: do not edit it or regenerate the Markdown files from it.
 
 ## Python environment
 
