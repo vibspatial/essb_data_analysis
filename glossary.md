@@ -428,7 +428,7 @@ The physical distance in the sample that one image pixel represents (e.g. 0.2 µ
 
 A series of images of the same field of view taken at different focal depths, capturing the sample in 3D.
 
-**Related:** [maximum intensity projection](#maximum-intensity-projection) · [out-of-focus blur](#out-of-focus-blur) · [3D reconstruction](#3d-reconstruction)
+**Related:** [maximum intensity projection](#maximum-intensity-projection) · [out-of-focus blur](#out-of-focus-blur) · [3D reconstruction](#3d-reconstruction) · [object tracking](#object-tracking)
 
 ### point spread function (PSF)
 
@@ -752,7 +752,7 @@ Registration of images from different modalities, e.g. H&E with immunofluorescen
 
 Building a 3D representation of a tissue from serial 2D sections or z-stacks by registering them and stacking them in one coordinate system.
 
-**Related:** [serial sections](#serial-sections) · [z-stack](#z-stack) · [image registration](#image-registration)
+**Related:** [serial sections](#serial-sections) · [z-stack](#z-stack) · [image registration](#image-registration) · [object tracking](#object-tracking)
 
 ### object detection
 
@@ -1244,15 +1244,21 @@ The HDF5-based file format for AnnData objects.
 
 ### Zarr
 
-A format for chunked, compressed N-dimensional arrays stored as many small files or objects, which allows parallel and partial reading and writing, also from cloud storage.
+A format for chunked, compressed N-dimensional arrays stored as many small files or objects, or grouped into shards, which allows parallel and partial reading and writing, also from cloud storage.
 
-**Related:** [chunk](#chunk) · [OME-Zarr](#ome-zarr) · [lazy loading](#lazy-loading)
+**Related:** [chunk](#chunk) · [shard](#shard) · [OME-Zarr](#ome-zarr) · [lazy loading](#lazy-loading)
 
 ### chunk
 
 A block of a large array that is stored and processed as one unit, so data larger than memory can be read and computed piece by piece.
 
-**Related:** [Zarr](#zarr) · [Dask](#dask) · [tiling](#tiling)
+**Related:** [Zarr](#zarr) · [Dask](#dask) · [tiling](#tiling) · [shard](#shard)
+
+### shard
+
+A single file or storage object that holds several chunks of a Zarr array, introduced in Zarr version 3. Chunks can still be read one at a time, but a shard is written as a whole, so parallel writers should align their blocks with shard boundaries. Sharding keeps the number of files low, which matters on HPC file systems and in cloud storage that handle millions of small files poorly.
+
+**Related:** [chunk](#chunk) · [Zarr](#zarr) · [OME-Zarr](#ome-zarr) · [Dask](#dask)
 
 ### Parquet
 
