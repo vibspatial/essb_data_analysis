@@ -305,7 +305,7 @@ For commercial platforms such as Xenium, MERSCOPE and CosMx, spot detection and 
 ### Gating
 
 - **Input:** Feature matrix (cells × markers)
-- **Output:** Marker positivity and phenotype per cell, from thresholds on marker intensities
+- **Output:** Marker positivity and phenotype per cell, from thresholds on marker intensities, set by hand or with a Gaussian mixture model per marker
 - **Related tasks:** [Cell typing](#cell-typing)
 
 ### Label transfer

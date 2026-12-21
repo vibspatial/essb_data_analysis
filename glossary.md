@@ -944,13 +944,13 @@ Assigning a cell type, and often a cell state, to each cell based on its measure
 
 ### gating
 
-Classifying cells by setting thresholds on one or two markers at a time, as in flow cytometry, to call them positive or negative and define phenotypes.
+Classifying cells by setting thresholds on one or two markers at a time, as in flow cytometry, to call them positive or negative and define phenotypes. Gates can also be set automatically, e.g. with Gaussian mixture models.
 
 **Related:** [marker positivity](#marker-positivity) · [cell typing](#cell-typing) · [arcsinh transformation](#arcsinh-transformation)
 
 ### marker positivity
 
-Whether a cell counts as positive for a marker, i.e. above a threshold that separates true expression from background.
+Whether a cell counts as positive for a marker, i.e. above a threshold that separates true expression from background. The threshold is set by hand (gating) or automatically, e.g. with a two-component Gaussian mixture model per marker.
 
 **Related:** [gating](#gating) · [marker](#marker) · [lateral spillover](#lateral-spillover)
 
