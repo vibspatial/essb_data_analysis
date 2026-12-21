@@ -11,7 +11,7 @@ flowchart TB
     s5["<b>Segmentation</b><br/>• Pixel classification<br/>• Cell segmentation<br/>• Transcript-based segmentation<br/>• Segmentation post-processing<br/>• Transcript assignment<br/>• Segmentation quality control<br/>• Ground truth annotation<br/>• Model training and fine-tuning"]
     s6["<b>Quantification and features</b><br/>• Marker intensity quantification<br/>• Lateral spillover correction<br/>• Morphological feature extraction<br/>• Deep feature extraction<br/>• Pixel clustering"]
     s7["<b>Cell-level analysis</b><br/>• Cell-level quality control<br/>• Normalization and transformation<br/>• Batch correction<br/>• Same-modality integration<br/>• Dimensionality reduction<br/>• Clustering<br/>• Cell typing<br/>• Gating<br/>• Label transfer<br/>• Object classification"]
-    s8["<b>Cross-modality and 3D registration</b><br/>• Cross-modality registration<br/>• 3D reconstruction"]
+    s8["<b>Cross-modality and 3D registration</b><br/>• Cross-modality registration<br/>• Registration quality control<br/>• Applying a registration<br/>• 3D reconstruction"]
     s9["<b>Integration</b><br/>• Multimodal integration<br/>• Gene imputation"]
     s10["<b>Spatial analysis</b><br/>• Spatial graph construction<br/>• Neighborhood enrichment analysis<br/>• Niche identification<br/>• Spatial domain identification<br/>• Segmentation-free analysis<br/>• Spatially variable gene detection<br/>• Co-localization analysis<br/>• Distance-based analysis<br/>• Subcellular localization analysis<br/>• Cell-cell communication analysis<br/>• Differential analysis"]
     s11["<b>Visualization and annotation</b><br/><i>used at every stage</i><br/>• Pyramid generation<br/>• Region annotation<br/>• Interactive visualization"]
@@ -84,7 +84,7 @@ flowchart TB
 
 - **Input:** Images of the same section from different imaging cycles, each with a reference channel (e.g. the nuclear stain)
 - **Output:** Transformation of each cycle into a common coordinate system, optionally applied to give registered images
-- **Related tasks:** [Image stitching](#image-stitching), [Background subtraction](#background-subtraction), [Cross-modality registration](#cross-modality-registration)
+- **Related tasks:** [Image stitching](#image-stitching), [Background subtraction](#background-subtraction), [Cross-modality registration](#cross-modality-registration), [Registration quality control](#registration-quality-control)
 
 ### Spectral unmixing
 
@@ -324,9 +324,21 @@ For commercial platforms such as Xenium, MERSCOPE and CosMx, spot detection and 
 
 ### Cross-modality registration
 
-- **Input:** Images of the same or adjacent sections from different modalities (e.g. H&E and immunofluorescence, protein and RNA)
-- **Output:** Transformation that maps one image onto the coordinate system of the other
-- **Related tasks:** [Cycle registration](#cycle-registration), [Multimodal integration](#multimodal-integration), [3D reconstruction](#3d-reconstruction)
+- **Input:** A fixed and a moving image from different modalities (e.g. H&E and immunofluorescence, protein and RNA), of the same section (e.g. H&E after Xenium onto the DAPI image) or of adjacent sections, optionally with landmark pairs; transcripts or shapes can replace an image after rasterizing them, e.g. into a transcript density image
+- **Output:** Transformation from the moving image's coordinate system (source) to the fixed image's (target), affine or non-rigid (e.g. a thin-plate spline), fitted on the landmark pairs or by an intensity-based method
+- **Related tasks:** [Cycle registration](#cycle-registration), [Registration quality control](#registration-quality-control), [Applying a registration](#applying-a-registration), [Multimodal integration](#multimodal-integration), [3D reconstruction](#3d-reconstruction)
+
+### Registration quality control
+
+- **Input:** A registration, with the landmarks it was fitted on if any, and the fixed and moving images
+- **Output:** Registration error in µm (residual and leave-one-out error on landmarks), a fold check of non-rigid transformations, landmark coverage of the tissue, and an overlay such as a checkerboard of both images
+- **Related tasks:** [Cross-modality registration](#cross-modality-registration), [Cycle registration](#cycle-registration), [Applying a registration](#applying-a-registration)
+
+### Applying a registration
+
+- **Input:** A stored registration, and the images, masks, transcripts and shapes in the source coordinate system
+- **Output:** The same data in the target coordinate system: as transformation metadata for an affine registration; for a non-rigid one, as warped copies of images and masks, and transcripts and shapes moved with the forward transformation
+- **Related tasks:** [Cross-modality registration](#cross-modality-registration), [Registration quality control](#registration-quality-control), [Transcript assignment](#transcript-assignment)
 
 ### 3D reconstruction
 

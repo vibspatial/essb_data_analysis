@@ -726,27 +726,63 @@ Converting between vector geometries (points, polygons) and raster images (pixel
 
 ### image registration
 
-Finding the transformation that maps one image or dataset onto another so the same structures overlap, e.g. across imaging cycles, sections or modalities. Also called alignment, especially for consecutive sections in spatial transcriptomics.
+Finding the transformation that maps one image or dataset onto another so the same structures overlap, e.g. across imaging cycles, sections or modalities. Also called alignment, especially for consecutive sections in spatial transcriptomics. The transformation maps the moving image's coordinate system onto the fixed image's, so it also applies to the masks, transcripts and cell outlines in that coordinate system. To register transcripts or shapes with an image directly, landmarks are placed on them, or they are first rasterized, e.g. into a transcript density image.
 
-**Related:** [rigid / affine / non-rigid transformation](#rigid--affine--non-rigid-transformation) · [landmark-based registration](#landmark-based-registration) · [cross-modality registration](#cross-modality-registration) · [reference channel](#reference-channel) · [coordinate transformation](#coordinate-transformation)
+**Related:** [fixed / moving image](#fixed--moving-image) · [rigid / affine / non-rigid transformation](#rigid--affine--non-rigid-transformation) · [landmark-based registration](#landmark-based-registration) · [intensity-based registration](#intensity-based-registration) · [cross-modality registration](#cross-modality-registration) · [reference channel](#reference-channel) · [coordinate transformation](#coordinate-transformation) · [warping (resampling)](#warping-resampling) · [registration quality control](#registration-quality-control) · [rasterization / vectorization](#rasterization--vectorization)
+
+### fixed / moving image
+
+In registration, the image that stays in place (fixed, also reference or target) and the image that is transformed onto it (moving, also source). The registration maps the moving image's coordinate system (the source) onto the fixed image's (the target), so it applies to every element placed in the source.
+
+**Related:** [image registration](#image-registration) · [coordinate system](#coordinate-system) · [landmark-based registration](#landmark-based-registration)
 
 ### rigid / affine / non-rigid transformation
 
-Classes of transformations used in registration: rigid allows rotation and translation, affine also allows scaling and shearing, and non-rigid allows local deformations.
+Classes of transformations used in registration: a translation only shifts; rigid also allows rotation; similarity also allows uniform scaling; affine also allows scaling per axis and shearing; and non-rigid allows local deformations, e.g. a thin-plate spline.
 
-**Related:** [image registration](#image-registration) · [coordinate transformation](#coordinate-transformation)
+**Related:** [image registration](#image-registration) · [coordinate transformation](#coordinate-transformation) · [thin-plate spline (TPS)](#thin-plate-spline-tps)
+
+### thin-plate spline (TPS)
+
+A non-rigid transformation fitted to landmark pairs: an affine part plus a smooth bending part. It passes exactly through every landmark, or close to them when smoothed, and extrapolates linearly outside the area the landmarks cover.
+
+**Related:** [rigid / affine / non-rigid transformation](#rigid--affine--non-rigid-transformation) · [landmark-based registration](#landmark-based-registration) · [displacement field](#displacement-field) · [warping (resampling)](#warping-resampling)
+
+### displacement field
+
+An image that stores, for each pixel, the vector by which that position moves; the general way to store a non-rigid transformation, e.g. one computed from a thin-plate spline.
+
+**Related:** [thin-plate spline (TPS)](#thin-plate-spline-tps) · [warping (resampling)](#warping-resampling) · [coordinate transformation](#coordinate-transformation)
 
 ### landmark-based registration
 
-Registration that computes the transformation from matching points (landmarks) identified in both images, by hand or automatically.
+Registration that computes the transformation from landmark pairs: matching points identified in both images, by hand or automatically, e.g. in BigWarp in Fiji. A coarse pre-alignment, such as a flip or a 90° rotation for a slide scanned in another orientation, often comes first.
 
-**Related:** [image registration](#image-registration) · [cross-modality registration](#cross-modality-registration)
+**Related:** [image registration](#image-registration) · [cross-modality registration](#cross-modality-registration) · [intensity-based registration](#intensity-based-registration) · [thin-plate spline (TPS)](#thin-plate-spline-tps) · [fixed / moving image](#fixed--moving-image)
+
+### intensity-based registration
+
+Registration that finds the transformation by optimizing how well the pixel intensities of the two images match, e.g. cross-correlation for the same stain or mutual information across modalities (e.g. elastix); the usual method for registering imaging cycles.
+
+**Related:** [image registration](#image-registration) · [landmark-based registration](#landmark-based-registration) · [reference channel](#reference-channel)
 
 ### cross-modality registration
 
 Registration of images from different modalities, e.g. H&E with immunofluorescence or protein with RNA images, in which the same structures look different.
 
 **Related:** [image registration](#image-registration) · [spatial multi-omics](#spatial-multi-omics) · [multimodal integration](#multimodal-integration) · [H&E image](#he-image)
+
+### warping (resampling)
+
+Applying a transformation to the data itself rather than storing it as metadata. Images and masks are resampled on a new pixel grid, each output pixel taken from the source through the inverse transformation; masks use nearest-neighbor interpolation, so cell IDs are kept. Points and polygon vertices are moved with the forward transformation. Needed for non-rigid transformations; an affine one can be stored as metadata instead.
+
+**Related:** [coordinate transformation](#coordinate-transformation) · [displacement field](#displacement-field) · [thin-plate spline (TPS)](#thin-plate-spline-tps) · [label image/mask](#label-imagemask)
+
+### registration quality control
+
+Checking a registration: the error on the landmarks used for the fit (the residual); the leave-one-out or target registration error on landmarks not used for it, which shows the real accuracy; a check that a non-rigid transformation does not fold, i.e. that its Jacobian determinant stays above 0; how much of the tissue the landmarks cover; and overlays such as a checkerboard of both images.
+
+**Related:** [image registration](#image-registration) · [landmark-based registration](#landmark-based-registration) · [thin-plate spline (TPS)](#thin-plate-spline-tps) · [quality control](#quality-control)
 
 ### 3D reconstruction
 
@@ -1200,11 +1236,11 @@ A named reference frame, with axes and units, in which elements are placed so th
 
 ### coordinate transformation
 
-A mapping between coordinate systems, e.g. a scaling, translation, rotation or affine transformation, that places an element in a coordinate system.
+A mapping between coordinate systems, e.g. a scaling, translation, rotation or affine transformation, that places an element in a coordinate system, from its intrinsic coordinates (pixels for images and masks). It is stored as metadata, so the data itself does not change, unlike in warping; in SpatialData these transformations are always affine.
 
 *Also in: Image analysis*
 
-**Related:** [coordinate system](#coordinate-system) · [rigid / affine / non-rigid transformation](#rigid--affine--non-rigid-transformation) · [image registration](#image-registration)
+**Related:** [coordinate system](#coordinate-system) · [rigid / affine / non-rigid transformation](#rigid--affine--non-rigid-transformation) · [image registration](#image-registration) · [warping (resampling)](#warping-resampling)
 
 ### region key / instance key
 
